@@ -32,8 +32,8 @@ async function setup() {
   img = await loadImage("personagens/flora.png");
   imgPocao = await loadImage("itens/pocao.png");
   imgPorta = await loadImage("itens/porta.png");
-  somPulo = await loadSound("assets/pulo.mp3");
-  somGameOver = await loadSound("assets/gameover.mp3");
+  somPulo = await loadSound("assets/pulo.mp3")
+  somGameOver = await loadSound("assets/gameover.mp3")
 
   fase1 = await loadJSON("fases/fase1.json");
 
@@ -46,16 +46,17 @@ async function setup() {
   };
 
   imgPlataformas = {
-    P1: await loadImage("itens/plataforma1.png"),
-    P2: await loadImage("itens/plataforma2.png"),
-    P3: await loadImage("itens/plataforma3.png"),
-    P4: await loadImage("itens/plataforma4.png"),
-    P5: await loadImage("itens/plataforma5.png"),
-    P6: await loadImage("itens/plataforma6.png"),
-    P7: await loadImage("itens/plataforma7.png"),
-    P8: await loadImage("itens/plataforma8.png"),
-    P9: await loadImage("itens/plataforma9.png"),
-    P10: await loadImage("itens/plataforma10.png"),
+    P1:await loadImage("itens/plataforma1.png"),
+    P2:await loadImage("itens/plataforma2.png"),
+    P3:await loadImage("itens/plataforma3.png"),
+    P4:await loadImage("itens/plataforma4.png"),
+    P5:await loadImage("itens/plataforma5.png"),
+    P6:await loadImage("itens/plataforma6.png"),
+    P7:await loadImage("itens/plataforma7.png"),
+    P8:await loadImage("itens/plataforma8.png"),
+    P9:await loadImage("itens/plataforma9.png"),
+    P10:await loadImage("itens/plataforma10.png"),
+   
   };
 
   alturaCenario = height;
@@ -117,12 +118,12 @@ async function setup() {
 
     onca: {
       frames: [
-        { x: 0, y: 0 },
-        { x: 362, y: 0 },
-        { x: 724, y: 0 },
-        { x: 1086, y: 0 },
-        { x: 1448, y: 0 },
-        { x: 1810, y: 0 },
+        {x: 0, y: 0},
+        {x: 362, y: 0},
+        {x: 724, y: 0},
+        {x: 1086, y: 0},
+        {x: 1448, y: 0},
+        {x: 1810, y: 0},
       ],
       frameWidth: 362,
       frameHeight: 724,
@@ -134,13 +135,7 @@ async function setup() {
     jump: await loadImage("personagens/jump.png"),
     idle: await loadImage("personagens/idle.png"),
   };
-
-  let imgOncaSprite = await loadImage("personagens/onca_pintada.png");
-  let animOnca = {
-    idle: new Animacao(mapeamento.onca, imgOncaSprite),
-    run: new Animacao(mapeamento.onca, imgOncaSprite),
-    jump: new Animacao(mapeamento.onca, imgOncaSprite),
-  };
+onca = await loadImage("personagens/onca_pintada.png"),
 
   animacoes = {
     run: new Animacao(mapeamento.run, imgPersonagem.run),
@@ -148,46 +143,44 @@ async function setup() {
     idle: new Animacao(mapeamento.idle, imgPersonagem.idle),
   };
 
-  // Porta posicionada exatamente em cima da plataforma final (x: 1580, y: 200)
-  porta = new Porta(1580, 200, 140, 240, imgPorta);
+  porta = new Porta(1600, 315, 154, 248, imgPorta);
 
-  // Personagem começa em cima da primeira plataforma à esquerda
-  personagem = new Personagem(30, 100, 46 * 2, 68 * 2, animacoes);
+  personagem = new Personagem(0, 0, 46 * 2, 68 * 2, animacoes);
 
-  // Onça posicionada em cima do platô grande (x: 1120, y: 115)
-  onca = new Personagem(1120, 115, 110, 200, animOnca);
+  onca = new Personagem(930, 230, 362, 724 , onca);
 
   estaFase = montarFase(imgCenario.fase1, fase1);
-}
 
+}
 function montarFase(cenario, jsonFase) {
-  let objFase1 = new Fase(cenario);
+  let objFase1 = new Fase(cenario)
 
   for (let p of jsonFase.plataformas) {
     objFase1.plataformas.push(
-      new Plataforma(p.x, p.y, p.largura, p.altura, p.n, imgPlataformas[p.tipo])
+      new Plataforma(p.x, p.y, p.largura, p.altura, p.n, imgPlataformas[p.tipo]),
     );
   }
 
   for (let i of jsonFase.itens) {
     objFase1.itens.push(
-      new Item(i.x, i.y, i.largura, i.altura, imgPocao)
+      new Item(i.x, i.y, i.largura, i.altura, imgPocao),
     );
   }
 
-  return objFase1;
+  return objFase1
 }
 
 function draw() {
   if (executando) {
     desenharJogo();
+
   } else {
     desenharGameOver();
   }
 }
 
 function desenharGameOver() {
-  image(imgCenario["fase" + faseAtual], 0, 0, width, height);
+  image(imgCenario["fase" + faseAtual],0, 0, width, height);
   imgCenario["fase" + faseAtual].filter(GRAY);
   fill("red");
   textSize(90);
@@ -197,55 +190,15 @@ function desenharGameOver() {
 }
 
 function desenharPontuacao() {
-  push();
-  textFont(font);
-
-  // Canto superior esquerdo: Contador de poções
   fill("#ffffff83");
   noStroke();
-  rect(25, 20, 140, 55, 8);
-  image(imgPocao, 35, 28, 38, 38);
+  rect(40, 40, 150, 60);
+
+  image(imgPocao, 50, 50);
 
   fill("black");
-  textSize(26);
-  textAlign(LEFT, CENTER);
-  text("x " + pontos, 82, 48);
-
-  // Canto superior direito: Pontuação, Fase e Pause (igual à foto)
-  fill("white");
-  stroke("black");
-  strokeWeight(3);
-  textAlign(RIGHT, TOP);
-  textSize(16);
-  text("PONTUAÇÃO: " + (pontos * 100), width - 75, 22);
-  text("FASE: " + faseAtual, width - 75, 44);
-
-  // Botão Pause
-  fill(0, 0, 0, 150);
-  stroke(255);
-  strokeWeight(2);
-  rect(width - 60, 20, 40, 40, 8);
-  fill(255);
-  noStroke();
-  rect(width - 47, 30, 5, 20);
-  rect(width - 37, 30, 5, 20);
-
-  // Botões visuais na parte inferior (Esquerda, Direita e Pular)
-  fill(0, 0, 0, 130);
-  stroke(255, 255, 255, 180);
-  strokeWeight(2);
-  rect(25, height - 70, 55, 50, 10);
-  rect(90, height - 70, 55, 50, 10);
-  rect(width - 80, height - 70, 55, 50, 10);
-
-  fill(255);
-  noStroke();
-  textAlign(CENTER, CENTER);
-  textSize(24);
-  text("←", 52, height - 45);
-  text("→", 117, height - 45);
-  text("↑", width - 52, height - 45);
-  pop();
+  textSize(30);
+  text("x " + pontos, 95, 80);
 }
 
 function desenharJogo() {
@@ -269,9 +222,6 @@ function desenharJogo() {
       for (let item of estaFase.itens) {
         item.moverDireita();
       }
-
-      porta.x += velocidade;
-      onca.x += velocidade;
 
     } else if (personagem.x > 0) {
       personagem.x -= velocidade;
@@ -298,9 +248,6 @@ function desenharJogo() {
         item.moverEsquerda();
       }
 
-      porta.x -= velocidade;
-      onca.x -= velocidade;
-
     } else {
       personagem.x += velocidade;
     }
@@ -325,11 +272,11 @@ function desenharJogo() {
   if (personagem.y > height) {
     executando = false;
 
-    if (!gameOverTocado) {
-      somGameOver.play();
-      gameOverTocado = true;
-    }
+  if(!gameOverTocado){
+    somGameOver.play();
+    gameOverTocado = true;
   }
+}
 
   for (let i = 0; i < estaFase.itens.length; i++) {
     if (personagem.checarColisao(estaFase.itens[i])) {
@@ -356,15 +303,14 @@ function desenharJogo() {
   }
 
   porta.desenhar();
-  onca.desenhar();
   personagem.desenhar();
   desenharPontuacao();
-}
+  }
 
 function keyPressed() {
   if (keyCode === UP_ARROW || key === " ") {
     if (porta.verificarColisao(personagem)) {
-      print("esta colidindo");
+      print("esta colidindo")
     } else {
       personagem.pular();
     }

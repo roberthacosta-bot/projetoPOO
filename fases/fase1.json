@@ -1,21 +1,102 @@
 {
-  "plataformas": [
-    { "x": 0, "y": 320, "largura": 240, "altura": 280, "n": 1, "tipo": "P3" },
-    { "x": 360, "y": 230, "largura": 140, "altura": 75, "n": 1, "tipo": "P4" },
-    { "x": 500, "y": 438, "largura": 170, "altura": 162, "n": 1, "tipo": "P2" },
-    { "x": 680, "y": 360, "largura": 160, "altura": 120, "n": 1, "tipo": "P6" },
-    { "x": 850, "y": 220, "largura": 150, "altura": 80, "n": 1, "tipo": "P4" },
-    { "x": 1030, "y": 300, "largura": 330, "altura": 300, "n": 1, "tipo": "P9" },
-    { "x": 1360, "y": 320, "largura": 160, "altura": 40, "n": 1, "tipo": "P8" },
-    { "x": 1520, "y": 438, "largura": 280, "altura": 162, "n": 1, "tipo": "P5" }
-  ],
-  "itens": [
-    { "x": 450, "y": 160, "largura": 45, "altura": 45, "tipo": "Pocao" },
-    { "x": 560, "y": 380, "largura": 45, "altura": 45, "tipo": "Pocao" },
-    { "x": 900, "y": 155, "largura": 45, "altura": 45, "tipo": "Pocao" },
-    { "x": 1420, "y": 260, "largura": 45, "altura": 45, "tipo": "Pocao" }
-  ],
-  "inimigos": [
-    { "x": 1120, "y": 115, "largura": 110, "altura": 200, "tipo": "onca" }
-  ]
+    "plataformas": [
+    {
+        "x": 0,
+        "y": 465,
+        "largura": 200,
+        "altura": 200,
+        "n": 1,
+        "tipo": "P3"
+    },
+
+    {
+        "x": 490,
+        "y": 250,
+        "largura":130,
+        "altura": 130,
+        "n": 1,
+        "tipo": "P4"
+    },
+
+    {
+        "x": 700,
+        "y": 450,
+        "largura": 200,
+        "altura": 150,
+        "n": 1,
+        "tipo": "P6"
+    },
+
+    {
+        "x": 930,
+        "y": 260,
+        "largura": 200,
+        "altura": 100,
+        "n": 1,
+        "tipo": "P9"
+    },
+
+    {
+        "x": 300,
+        "y": 352,
+        "largura": 130,
+        "altura": 130,
+        "n": 1,
+        "tipo": "P2"
+    },
+
+    {
+        "x": 1600,
+        "y": 530,
+        "largura": 180,
+        "altura": 180,
+        "n": 1,
+        "tipo": "P5"
+    },
+
+    {
+        "x": 1300,
+        "y": 452,
+        "largura": 130,
+        "altura": 130,
+        "n": 1,
+        "tipo": "P6"
+    }
+    ],
+ 
+    "itens" : [
+        {
+        "x": 725,
+        "y": 112,
+        "largura": 50,
+        "altura": 50,
+        "tipo": "Pocao"
+        },
+
+        {
+        "x": 1025,
+        "y": 284,
+        "largura": 50,
+        "altura": 50,
+        "tipo": "Pocao"
+        },
+
+        {
+        "x": 200,
+        "y": 460,
+        "largura": 50,
+        "altura": 50,
+        "tipo": "Pocao"
+        }
+    ],
+
+    "inimigos" : [
+        {
+        "x": 930,
+        "y": 230,
+        "largura": 362,
+        "altura": 724,
+        "tipo": "onca"
+        }
+    ]
 }
