@@ -56,7 +56,8 @@ async function setup() {
     P8:await loadImage("itens/plataforma8.png"),
     P9:await loadImage("itens/plataforma9.png"),
     P10:await loadImage("itens/plataforma10.png"),
-   
+    P10:await loadImage("itens/plataforma10.png"),
+    P11:await loadImage("itens/plataforma11.png"),
   };
 
   alturaCenario = height;
@@ -125,8 +126,8 @@ async function setup() {
         {x: 1448, y: 0},
         {x: 1810, y: 0},
       ],
-      frameWidth: 362,
-      frameHeight: 724,
+      frameWidth: 286,
+      frameHeight: 144,
     },
   };
 
