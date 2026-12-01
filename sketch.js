@@ -118,17 +118,17 @@ async function setup() {
       frameHeight: 200,
     },
 
-    onca: {
+ onca: {
       frames: [
-        {x: 0, y: 0},
-        {x: 362, y: 0},
-        {x: 724, y: 0},
-        {x: 1086, y: 0},
-        {x: 1448, y: 0},
-        {x: 1810, y: 0},
+        { x: 15, y: 214 },
+        { x: 308, y: 214 },
+        { x: 596, y: 214 },
+        { x: 867, y: 214 },
+        { x: 1157, y: 214 },
+        { x: 1426, y: 214 },
       ],
-      frameWidth: 286,
-      frameHeight: 144,
+      frameWidth: 284,
+      frameHeight: 141,
     },
   };
 
@@ -136,20 +136,21 @@ async function setup() {
     run: await loadImage("personagens/run.png"),
     jump: await loadImage("personagens/jump.png"),
     idle: await loadImage("personagens/idle.png"),
+    onca: await loadImage("personagens/onca_pintada.png"),
   };
-onca = await loadImage("personagens/onca_pintada.png"),
 
   animacoes = {
     run: new Animacao(mapeamento.run, imgPersonagem.run),
     jump: new Animacao(mapeamento.jump, imgPersonagem.jump),
     idle: new Animacao(mapeamento.idle, imgPersonagem.idle),
+    onca: new Animacao(mapeamento.onca, imgPersonagem.onca)
   };
 
   porta = new Porta(1600, 315, 154, 248, imgPorta);
 
   personagem = new Personagem(0, 0, 46 * 2, 68 * 2, animacoes);
 
-  onca = new Personagem(930, 230, 362, 724 , onca);
+  onca = new Inimigo(510, 160, 190, 90, animacoes.onca, 150, 2);
 
   estaFase = montarFase(imgCenario.fase1, fase1);
 
@@ -225,6 +226,8 @@ function desenharJogo() {
         item.moverDireita();
       }
 
+      onca.moverDireita();
+
     } else if (personagem.x > 0) {
       personagem.x -= velocidade;
     }
@@ -249,6 +252,8 @@ function desenharJogo() {
       for (let item of estaFase.itens) {
         item.moverEsquerda();
       }
+
+      onca.moverEsquerda();
 
     } else {
       personagem.x += velocidade;
@@ -305,6 +310,8 @@ function desenharJogo() {
   }
 
   porta.desenhar();
+  onca.desenhar();
+  onca.atualizar();
   personagem.desenhar();
   desenharPontuacao();
   }
