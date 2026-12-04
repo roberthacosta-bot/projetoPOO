@@ -120,15 +120,15 @@ async function setup() {
 
  onca: {
       frames: [
-        { x: 15, y: 214 },
-        { x: 308, y: 214 },
-        { x: 596, y: 214 },
-        { x: 867, y: 214 },
-        { x: 1157, y: 214 },
-        { x: 1426, y: 214 },
+        { x: 11, y: 168 },
+        { x: 286, y: 168 },
+        { x: 545, y: 177 },
+        { x: 784, y: 175 },
+        { x: 1042, y: 177 },
+        { x: 1308, y: 177 },
       ],
-      frameWidth: 284,
-      frameHeight: 141,
+      frameWidth: 256,
+      frameHeight: 143,
     },
   };
 
