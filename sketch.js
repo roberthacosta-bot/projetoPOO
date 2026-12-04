@@ -1,7 +1,7 @@
 let img, imgCenario;
 let x, y, vx, vy, g;
 let largura;
-let personagem, onca;
+let personagem, onca, sucuri;
 let plataformas = [];
 let imgPlataformas;
 let imgPersonagem;
@@ -10,6 +10,8 @@ let executando = true;
 let itens = [];
 let imgPocao;
 let pontos = 0;
+let invencivel = false;
+let tempoDano = 0;
 let mapeamento;
 let cenarioX = 0;
 let velocidade = 5;
@@ -130,6 +132,45 @@ async function setup() {
       frameWidth: 256,
       frameHeight: 143,
     },
+
+  sucuri: {
+      frames: [
+        { x: 11, y: 168 },
+        { x: 286, y: 168 },
+        { x: 545, y: 177 },
+        { x: 784, y: 175 },
+        { x: 1042, y: 177 },
+        { x: 1308, y: 177 },
+      ],
+      frameWidth: 256,
+      frameHeight: 143,
+    },
+
+  tatu: {
+      frames: [
+        { x: 10, y: 84 },
+        { x: 265, y: 84 },
+        { x: 517, y: 89 },
+        { x: 762, y: 89 },
+        { x: 1006, y: 89 },
+        { x: 1251, y: 89 },
+      ],
+      frameWidth: 263,
+      frameHeight: 116,
+    },
+
+    jacare: {
+      frames: [
+        { x: 3, y: 71},
+        { x: 269, y: 71 },
+        { x: 534, y: 71},
+        { x: 792, y: 71 },
+        { x: 1062, y: 71 },
+        { x: 1326, y: 71 },
+      ],
+      frameWidth: 260,
+      frameHeight: 105,
+    },
   };
 
   imgPersonagem = {
@@ -137,20 +178,23 @@ async function setup() {
     jump: await loadImage("personagens/jump.png"),
     idle: await loadImage("personagens/idle.png"),
     onca: await loadImage("personagens/onca_pintada.png"),
+    sucuri: await loadImage("personagens/sucuri.png"),
+    tatu: await loadImage("personagens/tatu.png"),
+    jacare: await loadImage("personagens/jacare.png"),
   };
 
   animacoes = {
     run: new Animacao(mapeamento.run, imgPersonagem.run),
     jump: new Animacao(mapeamento.jump, imgPersonagem.jump),
     idle: new Animacao(mapeamento.idle, imgPersonagem.idle),
-    onca: new Animacao(mapeamento.onca, imgPersonagem.onca)
+    onca: new Animacao(mapeamento.onca, imgPersonagem.onca),
+    sucuri: new Animacao(mapeamento.sucuri, imgPersonagem.sucuri),
+    tatu: new Animacao(mapeamento.tatu, imgPersonagem.tatu),
   };
 
   porta = new Porta(1600, 315, 154, 248, imgPorta);
 
   personagem = new Personagem(0, 0, 46 * 2, 68 * 2, animacoes);
-
-  onca = new Inimigo(510, 160, 190, 90, animacoes.onca, 150, 2);
 
   estaFase = montarFase(imgCenario.fase1, fase1);
 
@@ -167,6 +211,12 @@ function montarFase(cenario, jsonFase) {
   for (let i of jsonFase.itens) {
     objFase1.itens.push(
       new Item(i.x, i.y, i.largura, i.altura, imgPocao),
+    );
+  }
+
+  for (let i of jsonFase.inimigos) {
+    objFase1.inimigos.push(
+      new Inimigo(i.x, i.y, i.largura, i.altura, animacoes[i.tipo], i.distanciaPatrulha, i.velocidade),
     );
   }
 
@@ -226,7 +276,9 @@ function desenharJogo() {
         item.moverDireita();
       }
 
-      onca.moverDireita();
+      for (let inimigo of estaFase.inimigos) {
+        inimigo.moverDireita();
+      }
 
     } else if (personagem.x > 0) {
       personagem.x -= velocidade;
@@ -253,7 +305,9 @@ function desenharJogo() {
         item.moverEsquerda();
       }
 
-      onca.moverEsquerda();
+      for (let inimigo of estaFase.inimigos) {
+        inimigo.moverEsquerda();
+      }
 
     } else {
       personagem.x += velocidade;
@@ -309,9 +363,30 @@ function desenharJogo() {
     item.desenhar();
   }
 
+  for (let inimigo of estaFase.inimigos) {
+    inimigo.atualizar();
+    inimigo.desenhar();
+
+    /*if (inimigo.checarColisao(personagem) && !invencivel) {
+      if (pontos > 0) {
+        pontos--;
+        invencivel = true;
+        tempoDano = millis();
+      } else {
+        executando = false;
+        if (!gameOverTocado) {
+          somGameOver.play();
+          gameOverTocado = true;
+        }
+      }
+    }*/
+  }
+
+  if (invencivel && millis() - tempoDano > 2500) {
+    invencivel = false;
+  }
+  
   porta.desenhar();
-  onca.desenhar();
-  onca.atualizar();
   personagem.desenhar();
   desenharPontuacao();
   }
