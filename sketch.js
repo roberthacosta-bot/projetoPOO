@@ -60,7 +60,6 @@ async function setup() {
     P10:await loadImage("itens/plataforma10.png"),
     P10:await loadImage("itens/plataforma10.png"),
     P11:await loadImage("itens/plataforma11.png"),
-    P12:await loadImage("itens/plataforma12.png"),
   };
 
   alturaCenario = height;
@@ -192,7 +191,7 @@ async function setup() {
     tatu: new Animacao(mapeamento.tatu, imgPersonagem.tatu),
   };
 
-  porta = new Porta(1600, 315, 154, 248, imgPorta);
+  porta = new Porta(1665, 155, 130, 200, imgPorta);
 
   personagem = new Personagem(0, 0, 46 * 2, 68 * 2, animacoes);
 
