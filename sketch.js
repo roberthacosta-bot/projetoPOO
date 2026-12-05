@@ -228,9 +228,12 @@ async function setup() {
     run: await loadImage("personagens/run.png"),
     jump: await loadImage("personagens/jump.png"),
     idle: await loadImage("personagens/idle.png"),
-    onca: await loadImage("personagens/onca_pintada.png"),
+    onca: await loadImage("personagens/onca.png"),
     sucuri: await loadImage("personagens/sucuri.png"),
+    tamandua: await loadImage("personagens/tamandua.png"),
     tatu: await loadImage("personagens/tatu.png"),
+    escorpiao: await loadImage("personagens/escorpiao.png"),
+    taturana: await loadImage("personagens/taturana.png"),
     jacare: await loadImage("personagens/jacare.png"),
   };
 

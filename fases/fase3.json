@@ -133,9 +133,19 @@
         "y": 160,
         "largura": 190,
         "altura": 90,
-        "tipo": "onca",
+        "tipo": "tamandua",
+        "distanciaPatrulha" : 150,
+        "velocidade" : 2
+        },
+   
+        {
+        "x": 510,
+        "y": 160,
+        "largura": 190,
+        "altura": 90,
+        "tipo": "tatu",
         "distanciaPatrulha" : 150,
         "velocidade" : 2
         }
-    ]
+     ]
 }

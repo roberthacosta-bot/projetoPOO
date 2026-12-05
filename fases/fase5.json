@@ -133,7 +133,17 @@
         "y": 160,
         "largura": 190,
         "altura": 90,
-        "tipo": "onca",
+        "tipo": "sucuri",
+        "distanciaPatrulha" : 150,
+        "velocidade" : 2
+        },
+
+        {
+        "x": 510,
+        "y": 160,
+        "largura": 190,
+        "altura": 90,
+        "tipo": "jacare",
         "distanciaPatrulha" : 150,
         "velocidade" : 2
         }
