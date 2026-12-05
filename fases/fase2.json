@@ -21,7 +21,7 @@
     {
         "x": 490,
         "y": 250,
-        "largura":130,
+        "largura":250,
         "altura": 130,
         "n": 1,
         "tipo": "P4"
@@ -126,16 +126,16 @@
         "tipo": "Pocao"
         }
     ],
-
-    "inimigos" : [
+    
+    "inimigos": [
         {
         "x": 510,
         "y": 160,
         "largura": 190,
         "altura": 90,
         "tipo": "sucuri",
-        "distanciaPatrulha" : 150,
-        "velocidade" : 2
+        "distanciaPatrulha": 150,
+        "velocidade": 2
         }
     ]
 }

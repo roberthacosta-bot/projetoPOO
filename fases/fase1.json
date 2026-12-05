@@ -1,7 +1,7 @@
 {
     "plataformas": [
    {
-        "x": 0,
+        "x": -12,
         "y": 300,
         "largura": 200,
         "altura": 200,
@@ -59,7 +59,7 @@
         "y": 270,
         "largura": 280,
         "altura": 100,
-        "diferenca": 70,
+        "diferenca": 65,
         "n": 1,
         "tipo": "P10"
     },
@@ -74,10 +74,10 @@
     },
 
     {
-        "x": 300,
+        "x": 290,
         "y": 352,
-        "largura": 130,
-        "altura": 130,
+        "largura": 120,
+        "altura": 120,
         "n": 1,
         "tipo": "P2"
     },
@@ -105,15 +105,15 @@
     "itens" : [
         {
         "x": 725,
-        "y": 112,
+        "y": 90,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
         },
 
         {
-        "x": 1025,
-        "y": 284,
+        "x": 1300,
+        "y": 300,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
@@ -121,7 +121,7 @@
 
         {
         "x": 200,
-        "y": 460,
+        "y": 390,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
@@ -130,10 +130,10 @@
 
     "inimigos" : [
         {
-        "x": 510,
-        "y": 160,
-        "largura": 190,
-        "altura": 90,
+        "x": 1190,
+        "y": 187,
+        "largura": 150,
+        "altura": 70,
         "tipo": "onca",
         "distanciaPatrulha" : 150,
         "velocidade" : 2

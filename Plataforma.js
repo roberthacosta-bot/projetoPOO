@@ -1,5 +1,5 @@
 class Plataforma {
-  constructor(x, y, largura, diferenca, n, img) {
+  constructor(x, y, largura, diferenca, n, img, tipo) {
     this.x = x;
     this.y = y;
     this.largura = largura * n;
@@ -7,10 +7,9 @@ class Plataforma {
     this.diferenca = diferenca;
     this.n = n;
     this.img = img;
-
+    this.tipo = tipo;
     this.img.resize(largura, 0);
     this.altura = this.img.height;
-
     this.cor = "#FFFFFF";
   }
 

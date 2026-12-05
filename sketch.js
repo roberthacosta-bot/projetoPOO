@@ -1,30 +1,19 @@
-let img, imgCenario;
-let x, y, vx, vy, g;
-let largura;
+let img, imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
+let x, y, vx, vy, g, largura;
 let personagem, onca, sucuri, tamandua, tatu, escorpiao, taturana, jacare;
-let plataformas = [];
-let imgPlataformas;
-let imgPersonagem;
+let plataformas = [], imgPlataformas, imgPersonagem;
 let font;
-let executando = true;
-let itens = [];
-let imgPocao;
+let executando = true, invencivel = false;
+let itens = [], imgPocao;
 let pontos = 0;
-let invencivel = false;
 let tempoDano = 0;
 let mapeamento;
-let cenarioX = 0;
 let velocidade = 5;
-let alturaCenario, larguraCenario = 2146;
 let centroTela = 400;
 let animacoes;
-let somPulo, somGameOver;
-let gameOverTocado = false;
-let imgPorta, porta;
-let portaX, portaY;
-let faseAtual = 1;
-let fase1, faseR;
-let estaFase;
+let somPulo, somGameOver, gameOverTocado = false;
+let imgPorta, porta, portaX, portaY;
+let fases = {}, faseAtual = 1, fase1, faseR, estaFase;
 
 async function setup() {
   createCanvas(800, 600);
@@ -38,6 +27,11 @@ async function setup() {
   somGameOver = await loadSound("assets/gameover.mp3")
 
   fase1 = await loadJSON("fases/fase1.json");
+  fases[1] = fase1;
+  fases[2] = await loadJSON("fases/fase2.json");
+  fases[3] = await loadJSON("fases/fase3.json");
+  fases[4] = await loadJSON("fases/fase4.json");
+  fases[5] = await loadJSON("fases/fase5.json");
 
   imgCenario = {
     fase1: await loadImage("fases/fase1.png"),
@@ -253,30 +247,48 @@ async function setup() {
   estaFase = montarFase(imgCenario.fase1, fase1);
 
 }
+
 function montarFase(cenario, jsonFase) {
-  let objFase1 = new Fase(cenario)
+  let objFase1 = new Fase(cenario);
 
-
-
+  // Criar plataformas
   for (let p of jsonFase.plataformas) {
     objFase1.plataformas.push(
-      new Plataforma(p.x, p.y, p.largura, p.diferenca ? p.diferenca : 0, p.n, imgPlataformas[p.tipo]),
-    );
+      new Plataforma(p.x, p.y, p.largura, p.diferenca ? p.diferenca : 0, p.n, imgPlataformas[p.tipo], p.tipo));
   }
 
   for (let i of jsonFase.itens) {
     objFase1.itens.push(
-      new Item(i.x, i.y, i.largura, i.altura, imgPocao),
+      new Item(i.x, i.y, i.largura, i.altura, imgPocao)
     );
   }
 
   for (let i of jsonFase.inimigos) {
     objFase1.inimigos.push(
-      new Inimigo(i.x, i.y, i.largura, i.altura, animacoes[i.tipo], i.distanciaPatrulha, i.velocidade),
-    );
+      new Inimigo(i.x, i.y, i.largura, i.altura, animacoes[i.tipo], i.distanciaPatrulha, i.velocidade));
   }
 
-  return objFase1
+  return objFase1;
+}
+
+function mudarFase() {
+  if (faseAtual < 5) {
+    faseAtual++;
+    cenarioX = 0;
+
+    let cenario = imgCenario["fase" + faseAtual];
+    larguraCenario = cenario.width * (height / cenario.height);
+    estaFase = montarFase(cenario, fases[faseAtual]);
+    personagem.x = 50;
+    personagem.y = height - 40 - (68 * 2);
+    personagem.vx = 0;
+    personagem.vy = 0;
+    personagem.noChao = false;
+    porta = new Porta(1665, 155, 130, 200, imgPorta);
+
+  } else {
+    print("Você completou todas as fases!");
+  }
 }
 
 function draw() {
@@ -404,12 +416,21 @@ function desenharJogo() {
   }
 
   for (let plataforma of estaFase.plataformas) {
-    if (personagem.checarColisao(plataforma) === 1) {
+    let colisao = personagem.checarColisao(plataforma);
+    if (colisao === 1) {
+    if (faseAtual === 1 && plataforma.tipo === "P6") {      
+      executando = false;
+        if (!gameOverTocado) {
+          somGameOver.play();
+          gameOverTocado = true;
+      }
+    } else {
       personagem.pisarNoChao(plataforma);
-    } else if (personagem.checarColisao(plataforma) === 2) {
-      personagem.baterCabeca(plataforma);
     }
+  } else if (colisao === 2) {
+    personagem.baterCabeca(plataforma);
   }
+}
 
   for (let item of estaFase.itens) {
     item.desenhar();
@@ -419,7 +440,7 @@ function desenharJogo() {
     inimigo.atualizar();
     inimigo.desenhar();
 
-    /*if (inimigo.checarColisao(personagem) && !invencivel) {
+    if (inimigo.checarColisao(personagem) && !invencivel) {
       if (pontos > 0) {
         pontos--;
         invencivel = true;
@@ -431,7 +452,7 @@ function desenharJogo() {
           gameOverTocado = true;
         }
       }
-    }*/
+    }
   }
 
   if (invencivel && millis() - tempoDano > 2500) {
@@ -449,11 +470,14 @@ function desenharJogo() {
   }
 
 function keyPressed() {
-  if (keyCode === UP_ARROW || key === " ") {
+
+  if (key === " ") {
     if (porta.verificarColisao(personagem)) {
-      print("esta colidindo")
+      mudarFase();
     } else {
       personagem.pular();
     }
+  } else if (keyCode === UP_ARROW) {
+    personagem.pular();
   }
 }

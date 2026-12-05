@@ -21,7 +21,6 @@ class Personagem {
     this.olhandoDireita = false;
   }
 
-
 correr() {
   if (!this.noChao) {
     this.animacao = this.animacoes.jump;
@@ -37,7 +36,6 @@ correr() {
   }
 }
 
-
 parar() {
   if (!this.noChao) {
     this.animacao = this.animacoes.jump;
@@ -52,7 +50,6 @@ parar() {
 
   this.animacoes.idle.congelada = true;
 }
-
 
   aplicarGravidade() {
     this.animacao.avancarFrame();
@@ -87,6 +84,18 @@ pular() {
 }
 
   desenhar() {
+    /*this.animacao.desenhar(
+      this.x,
+      this.y,
+      this.largura,
+      this.altura
+    );*/
+  push();
+  if (!this.olhandoDireita) {
+    translate(this.x + this.largura, this.y);
+    scale(-1, 1);
+    this.animacao.desenhar(0, 0, this.largura, this.altura);
+  } else {
     this.animacao.desenhar(
       this.x,
       this.y,
@@ -94,6 +103,8 @@ pular() {
       this.altura
     );
   }
+  pop();
+}
 
   checarColisao(outro) {
     let resultado = 0;
