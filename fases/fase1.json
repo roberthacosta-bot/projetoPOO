@@ -59,6 +59,7 @@
         "y": 270,
         "largura": 280,
         "altura": 100,
+        "diferenca": 70,
         "n": 1,
         "tipo": "P10"
     },

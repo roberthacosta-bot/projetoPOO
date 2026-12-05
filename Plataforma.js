@@ -1,9 +1,10 @@
 class Plataforma {
-  constructor(x, y, largura, altura, n, img) {
+  constructor(x, y, largura, diferenca, n, img) {
     this.x = x;
     this.y = y;
     this.largura = largura * n;
     this.larguraImg = largura;
+    this.diferenca = diferenca;
     this.n = n;
     this.img = img;
 
@@ -30,5 +31,7 @@ class Plataforma {
     for (let i = 0; i < this.n; i++) {
       image(this.img, this.x + i * this.larguraImg, this.y);
     }
+    // fill(255, 255, 255, 70);
+    // rect(this.x, this.y, this.largura, this.altura);
   }
 }

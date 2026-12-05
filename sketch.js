@@ -1,7 +1,7 @@
 let img, imgCenario;
 let x, y, vx, vy, g;
 let largura;
-let personagem, onca, sucuri;
+let personagem, onca, sucuri, tamandua, tatu, escorpiao, taturana, jacare;
 let plataformas = [];
 let imgPlataformas;
 let imgPersonagem;
@@ -256,9 +256,11 @@ async function setup() {
 function montarFase(cenario, jsonFase) {
   let objFase1 = new Fase(cenario)
 
+
+
   for (let p of jsonFase.plataformas) {
     objFase1.plataformas.push(
-      new Plataforma(p.x, p.y, p.largura, p.altura, p.n, imgPlataformas[p.tipo]),
+      new Plataforma(p.x, p.y, p.largura, p.diferenca ? p.diferenca : 0, p.n, imgPlataformas[p.tipo]),
     );
   }
 
@@ -409,10 +411,6 @@ function desenharJogo() {
     }
   }
 
-  for (let p of estaFase.plataformas) {
-    p.desenhar();
-  }
-
   for (let item of estaFase.itens) {
     item.desenhar();
   }
@@ -442,6 +440,11 @@ function desenharJogo() {
   
   porta.desenhar();
   personagem.desenhar();
+
+  for (let p of estaFase.plataformas) {
+    p.desenhar();
+  }
+
   desenharPontuacao();
   }
 

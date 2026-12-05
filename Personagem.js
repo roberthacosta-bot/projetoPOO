@@ -63,7 +63,7 @@ parar() {
   }
 
  pisarNoChao(plataforma) {
-  this.y = plataforma.y - this.altura;
+  this.y = plataforma.y - this.altura + plataforma.diferenca;
   this.vy = 0;
   this.noChao = true;
 }
@@ -75,7 +75,7 @@ parar() {
 
 pular() {
   if (this.noChao) {
-    this.vy = -20;
+    this.vy = -15;
     this.animacao = this.animacoes.jump;
     this.noChao = false;
 
@@ -97,12 +97,13 @@ pular() {
 
   checarColisao(outro) {
     let resultado = 0;
+    const margem = 30;
 
     let colide =
       this.y + this.altura > outro.y &&
       this.y < outro.y + outro.altura &&
-      this.x < outro.x + outro.largura &&
-      this.x + this.largura > outro.x;
+      this.x + margem < outro.x + outro.largura &&
+      this.x + this.largura - margem > outro.x;
 
     if (colide) {
       let overlapLeft = this.x + this.largura - outro.x;
