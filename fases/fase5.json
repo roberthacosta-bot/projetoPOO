@@ -1,0 +1,141 @@
+{
+    "plataformas": [
+   {
+        "x": 0,
+        "y": 300,
+        "largura": 200,
+        "altura": 200,
+        "n": 1,
+        "tipo": "P11"
+    }, 
+    
+    {
+        "x": 0,
+        "y": 435,
+        "largura": 255,
+        "altura": 255,
+        "n": 1,
+        "tipo": "P3"
+    },
+
+    {
+        "x": 490,
+        "y": 250,
+        "largura":130,
+        "altura": 130,
+        "n": 1,
+        "tipo": "P4"
+    },
+
+    {
+        "x": 700,
+        "y": 450,
+        "largura": 150,
+        "altura": 150,
+        "n": 1,
+        "tipo": "P6"
+    },
+
+    {
+        "x": 1100,
+        "y": 260,
+        "largura": 200,
+        "altura": 100,
+        "n": 1,
+        "tipo": "P9"
+    },
+
+       {
+        "x": 1260,
+        "y": 340,
+        "largura": 140,
+        "altura": 140,
+        "n": 1,
+        "tipo": "P4"
+    },
+
+     {
+        "x": 1390,
+        "y": 270,
+        "largura": 280,
+        "altura": 100,
+        "n": 1,
+        "tipo": "P10"
+    },
+
+      {
+        "x": 900,
+        "y": 290,
+        "largura": 110,
+        "altura": 100,
+        "n": 1,
+        "tipo": "P7"
+    },
+
+    {
+        "x": 300,
+        "y": 352,
+        "largura": 130,
+        "altura": 130,
+        "n": 1,
+        "tipo": "P2"
+    },
+
+    {
+        "x": 1645,
+        "y": 355,
+        "largura": 200,
+        "altura": 200,
+        "n": 1,
+        "tipo": "P1"
+    }, 
+    
+    {
+        "x": 1585,
+        "y": 450,
+        "largura": 255,
+        "altura": 255,
+        "n": 1,
+        "tipo": "P3"
+    }
+    
+    ],
+ 
+    "itens" : [
+        {
+        "x": 725,
+        "y": 112,
+        "largura": 50,
+        "altura": 50,
+        "tipo": "Pocao"
+        },
+
+        {
+        "x": 1025,
+        "y": 284,
+        "largura": 50,
+        "altura": 50,
+        "tipo": "Pocao"
+        },
+
+        {
+        "x": 200,
+        "y": 460,
+        "largura": 50,
+        "altura": 50,
+        "tipo": "Pocao"
+        }
+    ],
+
+    "inimigos" : [
+        {
+        "x": 510,
+        "y": 160,
+        "largura": 190,
+        "altura": 90,
+        "tipo": "onca",
+        "distanciaPatrulha" : 150,
+        "velocidade" : 2
+        }
+    ]
+}

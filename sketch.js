@@ -145,6 +145,19 @@ async function setup() {
       frameHeight: 143,
     },
 
+  tamanduá: {
+      frames: [
+        { x: 13, y: 42},
+        { x: 291, y: 42 },
+        { x: 530, y: 37 },
+        { x: 768, y: 42},
+        { x: 1016, y: 42 },
+        { x: 1266, y: 42},
+      ],
+      frameWidth: 274,
+      frameHeight: 135,
+    },
+
   tatu: {
       frames: [
         { x: 10, y: 84 },
@@ -156,6 +169,45 @@ async function setup() {
       ],
       frameWidth: 263,
       frameHeight: 116,
+    },
+
+  escorpião: {
+      frames: [
+        { x: 19, y: 55 },
+        { x: 307, y: 55 },
+        { x: 560 y: 55 },
+        { x: 827, y: 55 },
+        { x: 1086, y: 55 },
+        { x: 1354, y: 61 },
+      ],
+      frameWidth: 240,
+      frameHeight: 206,
+    },
+
+  taturana: {
+      frames: [
+        { x: 13, y: 24 },
+        { x: 262, y: 24 },
+        { x: 501, y: 24 },
+        { x: 743, y: 10 },
+        { x: 969, y: 28 },
+        { x: 1208, y: 24 },
+      ],
+      frameWidth: 226,
+      frameHeight: 126,
+    },
+
+  sucuri: {
+      frames: [
+        { x: 9, y: 62},
+        { x: 291, y: 62},
+        { x: 560, y: 62 },
+        { x: 800, y: 45 },
+        { x: 1066, y: 62 },
+        { x: 1332, y: 62 },
+      ],
+      frameWidth: 272,
+      frameHeight: 141,
     },
 
     jacare: {
