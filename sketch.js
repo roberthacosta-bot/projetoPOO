@@ -59,6 +59,7 @@ async function setup() {
     P18:await loadImage("itens/plataforma18.png"),
     P19:await loadImage("itens/plataforma19.png"),
     P20:await loadImage("itens/plataforma20.png"),
+    P21:await loadImage("itens/plataforma21.png"),
   };
 
   alturaCenario = height;
@@ -133,15 +134,15 @@ async function setup() {
 
     tamandua: { //ok
       frames: [
-        { x: 14, y: 39},
-        { x: 295, y: 46 },
-        { x: 535, y: 39 },
-        { x: 768, y: 46},
-        { x: 1017, y: 51 },
-        { x: 1268, y: 48},
+        { x: 16, y: 275 },
+        { x: 404, y: 280 },
+        { x: 755, y: 277 },
+        { x: 1109, y: 280 },
+        { x: 1468, y: 280 },
+        { x: 1830 , y: 280 },
       ],
-      frameWidth: 271,
-      frameHeight: 131,
+      frameWidth: 343,
+      frameHeight: 162,
     },
 
     tatu: { // ok
