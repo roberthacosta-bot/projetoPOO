@@ -19,6 +19,10 @@ async function setup() {
   createCanvas(800, 600);
 
   font = await loadFont("assets/Silkscreen-Regular.ttf");
+  //font = await loadFont("assets/Starting Pitchers - Personal Used.otf");
+  //font = await loadFont("assets/RampartOne-Regular.ttf");
+  //font = await loadFont("assets/RubikWetPaint-Regular.ttf");
+
 
   img = await loadImage("personagens/flora.png");
   imgPocao = await loadImage("itens/pocao.png");
@@ -292,7 +296,7 @@ function draw() {
 function desenharGameOver() {
   image(imgCenario["fase" + faseAtual],0, 0, width, height);
   imgCenario["fase" + faseAtual].filter(GRAY);
-  fill("red");
+  fill("black");
   textSize(90);
   textFont(font);
   textAlign(CENTER, CENTER);
