@@ -145,17 +145,17 @@ async function setup() {
       frameHeight: 162,
     },
 
-    tatu: { // ok
+   tatu: { // ok
       frames: [
-        { x: 10, y: 93 },
-        { x: 265, y: 95 },
-        { x: 518, y: 94 },
-        { x: 762, y: 89 },
-        { x: 1007, y: 91 },
-        { x: 1252, y: 92 },
+        { x: 13, y: 315 },
+        { x: 378, y: 315 },
+        { x: 756, y: 315 },
+        { x: 1122, y: 315 },
+        { x: 1500, y: 315 },
+        { x: 1874, y: 315 },
       ],
-      frameWidth: 260,
-      frameHeight: 116,
+      frameWidth: 286,
+      frameHeight: 112,
     },
 
     escorpiao: { //ok
