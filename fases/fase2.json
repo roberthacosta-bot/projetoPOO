@@ -64,7 +64,7 @@
     },
 
       {
-        "x": 900,
+        "x": 800,
         "y": 290,
         "largura": 110,
         "altura": 100,
@@ -129,12 +129,12 @@
     
     "inimigos": [
         {
-        "x": 510,
-        "y": 160,
+        "x": 650,
+        "y": 175,
         "largura": 190,
         "altura": 90,
         "tipo": "sucuri",
-        "distanciaPatrulha": 150,
+        "distanciaPatrulha": 140,
         "velocidade": 2
         }
     ]

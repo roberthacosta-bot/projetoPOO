@@ -1,4 +1,3 @@
-
 class Animacao {
   constructor(mapeamento, sprites) {
     this.mapeamento = mapeamento;
@@ -22,7 +21,7 @@ class Animacao {
     }
   }
 
-  desenhar(x, y, largura, altura) {
+  desenhar(x, y, largura, altura, olhandoDireita = true) {
     let quadro = this.mapeamento.frames[this.frameAtual];
     let escala = this.mapeamento.escala || 1;
 
@@ -33,16 +32,34 @@ class Animacao {
     let yDesenho = y + altura - alturaDesenho;
     yDesenho += 5;
 
-    image(
-      this.sprites,
-      xDesenho,
-      yDesenho,
-      larguraDesenho,
-      alturaDesenho,
-      quadro.x,
-      quadro.y,
-      this.mapeamento.frameWidth,
-      this.mapeamento.frameHeight
-    );
+    if (olhandoDireita) {
+      image(
+        this.sprites,
+        xDesenho,
+        yDesenho,
+        larguraDesenho,
+        alturaDesenho,
+        quadro.x,
+        quadro.y,
+        this.mapeamento.frameWidth,
+        this.mapeamento.frameHeight
+      );
+    } else {
+      push();
+      translate(xDesenho + larguraDesenho, yDesenho);
+      scale(-1, 1);
+      image(
+        this.sprites,
+        0,
+        0,
+        larguraDesenho,
+        alturaDesenho,
+        quadro.x,
+        quadro.y,
+        this.mapeamento.frameWidth,
+        this.mapeamento.frameHeight
+      );
+      pop();
+    }
   }
 }

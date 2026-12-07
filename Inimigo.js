@@ -25,12 +25,15 @@ class Inimigo {
     }
   }
 
-  desenhar() {
-    if (this.direcao === -1) {
-      this.animacao.desenhar(this.x, this.y, this.largura, this.altura);
-    } else {
-      this.animacao.desenhar(this.x, this.y, this.largura, this.altura);
-    }
+ desenhar() {
+    let olhandoDireita = this.direcao === 1;
+    this.animacao.desenhar(
+      this.x,
+      this.y,
+      this.largura,
+      this.altura,
+      olhandoDireita
+    );
   }
 
   moverEsquerda() {

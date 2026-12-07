@@ -113,7 +113,7 @@ async function setup() {
       frameHeight: 200,
     },
 
- onca: {
+    onca: { //ok
       frames: [
         { x: 11, y: 168 },
         { x: 286, y: 168 },
@@ -126,33 +126,20 @@ async function setup() {
       frameHeight: 143,
     },
 
-  sucuri: {
+    tamandua: { //ok
       frames: [
-        { x: 11, y: 168 },
-        { x: 286, y: 168 },
-        { x: 545, y: 177 },
-        { x: 784, y: 175 },
-        { x: 1042, y: 177 },
-        { x: 1308, y: 177 },
+        { x: 14, y: 39},
+        { x: 295, y: 46 },
+        { x: 535, y: 39 },
+        { x: 768, y: 46},
+        { x: 1017, y: 51 },
+        { x: 1268, y: 48},
       ],
-      frameWidth: 256,
-      frameHeight: 143,
+      frameWidth: 271,
+      frameHeight: 131,
     },
 
-  tamanduá: {
-      frames: [
-        { x: 13, y: 42},
-        { x: 291, y: 42 },
-        { x: 530, y: 37 },
-        { x: 768, y: 42},
-        { x: 1016, y: 42 },
-        { x: 1266, y: 42},
-      ],
-      frameWidth: 274,
-      frameHeight: 135,
-    },
-
-  tatu: {
+    tatu: {
       frames: [
         { x: 10, y: 84 },
         { x: 265, y: 84 },
@@ -165,7 +152,7 @@ async function setup() {
       frameHeight: 116,
     },
 
-  escorpião: {
+    escorpiao: {
       frames: [
         { x: 19, y: 55 },
         { x: 307, y: 55 },
@@ -178,7 +165,7 @@ async function setup() {
       frameHeight: 206,
     },
 
-  taturana: {
+    taturana: {
       frames: [
         { x: 13, y: 24 },
         { x: 262, y: 24 },
@@ -191,17 +178,17 @@ async function setup() {
       frameHeight: 126,
     },
 
-  sucuri: {
+    sucuri: { //ok
       frames: [
-        { x: 9, y: 62},
-        { x: 291, y: 62},
-        { x: 560, y: 62 },
-        { x: 800, y: 45 },
-        { x: 1066, y: 62 },
-        { x: 1332, y: 62 },
+        { x: 13, y: 209},
+        { x: 282, y: 209},
+        { x: 556, y: 217 },
+        { x: 810, y: 209 },
+        { x: 1074, y: 211 },
+        { x: 1334, y: 215 },
       ],
-      frameWidth: 272,
-      frameHeight: 141,
+      frameWidth: 253,
+      frameHeight: 101,
     },
 
     jacare: {
@@ -237,7 +224,11 @@ async function setup() {
     idle: new Animacao(mapeamento.idle, imgPersonagem.idle),
     onca: new Animacao(mapeamento.onca, imgPersonagem.onca),
     sucuri: new Animacao(mapeamento.sucuri, imgPersonagem.sucuri),
+    tamandua: new Animacao(mapeamento.tamandua, imgPersonagem.tamandua),
     tatu: new Animacao(mapeamento.tatu, imgPersonagem.tatu),
+    escorpiao: new Animacao(mapeamento.escorpiao, imgPersonagem.escorpiao),
+    taturana: new Animacao(mapeamento.taturana, imgPersonagem.taturana),
+    jacare: new Animacao(mapeamento.jacare, imgPersonagem.jacare),
   };
 
   porta = new Porta(1665, 155, 130, 200, imgPorta);
@@ -245,13 +236,11 @@ async function setup() {
   personagem = new Personagem(0, 0, 46 * 2, 68 * 2, animacoes);
 
   estaFase = montarFase(imgCenario.fase1, fase1);
-
 }
 
 function montarFase(cenario, jsonFase) {
   let objFase1 = new Fase(cenario);
 
-  // Criar plataformas
   for (let p of jsonFase.plataformas) {
     objFase1.plataformas.push(
       new Plataforma(p.x, p.y, p.largura, p.diferenca ? p.diferenca : 0, p.n, imgPlataformas[p.tipo], p.tipo));
@@ -415,6 +404,10 @@ function desenharJogo() {
     }
   }
 
+  for (let item of estaFase.itens) {
+    item.desenhar();
+  }
+
   for (let plataforma of estaFase.plataformas) {
     let colisao = personagem.checarColisao(plataforma);
     if (colisao === 1) {
@@ -431,10 +424,6 @@ function desenharJogo() {
     personagem.baterCabeca(plataforma);
   }
 }
-
-  for (let item of estaFase.itens) {
-    item.desenhar();
-  }
 
   for (let inimigo of estaFase.inimigos) {
     inimigo.atualizar();

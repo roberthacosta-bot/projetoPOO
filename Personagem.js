@@ -1,4 +1,3 @@
-
 class Personagem {
   constructor(x, y, largura, altura, animacoes) {
     this.x = x;
@@ -84,26 +83,13 @@ pular() {
 }
 
   desenhar() {
-    /*this.animacao.desenhar(
-      this.x,
-      this.y,
-      this.largura,
-      this.altura
-    );*/
-  push();
-  if (!this.olhandoDireita) {
-    translate(this.x + this.largura, this.y);
-    scale(-1, 1);
-    this.animacao.desenhar(0, 0, this.largura, this.altura);
-  } else {
     this.animacao.desenhar(
       this.x,
       this.y,
       this.largura,
-      this.altura
+      this.altura,
+      this.olhandoDireita
     );
-  }
-  pop();
 }
 
   checarColisao(outro) {
