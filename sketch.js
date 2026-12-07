@@ -143,43 +143,43 @@ async function setup() {
       frameHeight: 131,
     },
 
-    tatu: {
+    tatu: { // ok
       frames: [
-        { x: 10, y: 84 },
-        { x: 265, y: 84 },
-        { x: 517, y: 89 },
+        { x: 10, y: 93 },
+        { x: 265, y: 95 },
+        { x: 518, y: 94 },
         { x: 762, y: 89 },
-        { x: 1006, y: 89 },
-        { x: 1251, y: 89 },
+        { x: 1007, y: 91 },
+        { x: 1252, y: 92 },
       ],
-      frameWidth: 263,
+      frameWidth: 260,
       frameHeight: 116,
     },
 
-    escorpiao: {
+    escorpiao: { //ok
       frames: [
-        { x: 19, y: 55 },
-        { x: 307, y: 55 },
-        { x: 560, y: 55 },
-        { x: 827, y: 55 },
-        { x: 1086, y: 55 },
-        { x: 1354, y: 61 },
+        { x: 20, y: 59 },
+        { x: 309, y: 62 },
+        { x: 562, y: 62 },
+        { x: 828, y: 55 },
+        { x: 1087, y: 62 },
+        { x: 1355, y: 70 },
       ],
       frameWidth: 240,
-      frameHeight: 206,
+      frameHeight: 200,
     },
 
-    taturana: {
+    taturana: { //ok
       frames: [
-        { x: 13, y: 24 },
-        { x: 262, y: 24 },
-        { x: 501, y: 24 },
-        { x: 743, y: 10 },
-        { x: 969, y: 28 },
-        { x: 1208, y: 24 },
+        { x: 17, y: 76 },
+        { x: 287, y: 63 },
+        { x: 552, y: 55 },
+        { x: 819, y: 33 },
+        { x: 1068, y: 58 },
+        { x: 1331, y: 45 },
       ],
-      frameWidth: 226,
-      frameHeight: 126,
+      frameWidth: 244,
+      frameHeight: 134,
     },
 
     sucuri: { //ok
@@ -195,17 +195,17 @@ async function setup() {
       frameHeight: 101,
     },
 
-    jacare: {
+    jacare: { //ok
       frames: [
-        { x: 3, y: 71},
-        { x: 269, y: 71 },
-        { x: 534, y: 71},
-        { x: 792, y: 71 },
-        { x: 1062, y: 71 },
-        { x: 1326, y: 71 },
+        { x: 5, y: 86},
+        { x: 271, y: 76 },
+        { x: 535, y: 73},
+        { x: 799, y: 76 },
+        { x: 1061, y: 73 },
+        { x: 1328, y: 81 },
       ],
-      frameWidth: 260,
-      frameHeight: 105,
+      frameWidth: 264,
+      frameHeight: 104,
     },
   };
 
