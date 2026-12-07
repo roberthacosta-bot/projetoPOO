@@ -1,17 +1,12 @@
-let img, imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
+let img, imgCapa, telaInicial = true, imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
 let x, y, vx, vy, g, largura;
 let personagem, onca, sucuri, tamandua, tatu, escorpiao, taturana, jacare;
 let plataformas = [], imgPlataformas, imgPersonagem;
-let font;
+let font, somPulo, somGameOver, gameOverTocado = false;
 let executando = true, invencivel = false;
 let itens = [], imgPocao;
-let pontos = 0;
-let tempoDano = 0;
-let mapeamento;
-let velocidade = 5;
-let centroTela = 400;
-let animacoes;
-let somPulo, somGameOver, gameOverTocado = false;
+let pontos = 0, tempoDano = 0, velocidade = 5, centroTela = 400;
+let animacoes, mapeamento;
 let imgPorta, porta, portaX, portaY;
 let fases = {}, faseAtual = 1, fase1, faseR, estaFase;
 
@@ -19,11 +14,8 @@ async function setup() {
   createCanvas(800, 600);
 
   font = await loadFont("assets/Silkscreen-Regular.ttf");
-  //font = await loadFont("assets/Starting Pitchers - Personal Used.otf");
-  //font = await loadFont("assets/RampartOne-Regular.ttf");
-  //font = await loadFont("assets/RubikWetPaint-Regular.ttf");
 
-
+  imgCapa = await loadImage("assets/BioARA.png")
   img = await loadImage("personagens/flora.png");
   imgPocao = await loadImage("itens/pocao.png");
   imgPorta = await loadImage("itens/porta.png");
@@ -293,10 +285,22 @@ function mudarFase() {
   }
 }
 
-function draw() {
+/*function draw() {
   if (executando) {
     desenharJogo();
 
+  } else {
+    desenharGameOver();
+  }
+}*/
+
+function draw() {
+  if (telaInicial) {
+    image(imgCapa, 0, 0, width, height);
+    return;
+  }
+  if (executando) {
+    desenharJogo();
   } else {
     desenharGameOver();
   }
@@ -471,8 +475,26 @@ function desenharJogo() {
   desenharPontuacao();
   }
 
-function keyPressed() {
+/*function keyPressed() {
 
+  if (key === " ") {
+    if (porta.verificarColisao(personagem)) {
+      mudarFase();
+    } else {
+      personagem.pular();
+    }
+  } else if (keyCode === UP_ARROW) {
+    personagem.pular();
+  }
+}*/
+
+function keyPressed() {
+  if (telaInicial) {
+    if (key === " ") {
+      telaInicial = false;
+    }
+    return;
+  }
   if (key === " ") {
     if (porta.verificarColisao(personagem)) {
       mudarFase();

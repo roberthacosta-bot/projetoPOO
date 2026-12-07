@@ -69,38 +69,30 @@
  
     "itens" : [
         {
-        "x": 725,
-        "y": 112,
+        "x": 800,
+        "y": 162,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
         },
 
         {
-        "x": 1025,
-        "y": 284,
+        "x": 340,
+        "y": 312,
         "largura": 50,
-        "altura": 50,
-        "tipo": "Pocao"
-        },
-
-        {
-        "x": 200,
-        "y": 460,
-        "largura": 50,
-        "altura": 50,
+        "altura": 60,
         "tipo": "Pocao"
         }
     ],
     
     "inimigos": [
         {
-        "x": 650,
+        "x": 570,
         "y": 175,
         "largura": 190,
         "altura": 90,
         "tipo": "sucuri",
-        "distanciaPatrulha": 140,
+        "distanciaPatrulha": 110,
         "velocidade": 2
         }
     ]
