@@ -11,9 +11,9 @@
     },
 
     {
-        "x": 490,
+        "x": 590,
         "y": 250,
-        "largura":250,
+        "largura":180,
         "altura": 130,
         "n": 1,
         "tipo": "P13"
@@ -87,8 +87,8 @@
     
     "inimigos": [
         {
-        "x": 570,
-        "y": 175,
+        "x": 1260,
+        "y": 240,
         "largura": 190,
         "altura": 90,
         "tipo": "sucuri",
