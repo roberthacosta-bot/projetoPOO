@@ -1,4 +1,5 @@
-let img, imgCapa, telaInicial = true, imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
+let img, imgCapa, jogoConcluido = false, videoVitoria, telaInicial = true, canvasJogo;
+let imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
 let x, y, vx, vy, g, largura;
 let personagem, onca, sucuri, tamandua, tatu, escorpiao, taturana, jacare;
 let plataformas = [], imgPlataformas, imgPersonagem;
@@ -11,11 +12,17 @@ let imgPorta, porta, portaX, portaY;
 let fases = {}, faseAtual = 1, fase1, faseR, estaFase;
 
 async function setup() {
-  createCanvas(800, 600);
+  canvasJogo = createCanvas(800, 600);
 
   font = await loadFont("assets/Silkscreen-Regular.ttf");
 
-  imgCapa = await loadImage("assets/BioARA.png")
+  imgCapa = await loadImage("assets/BioARA.png");
+  videoVitoria = createVideo("assets/vitoria.mp4");
+  videoVitoria.size(800, 600);
+  let posicaoCanvas = canvasJogo.position();
+  videoVitoria.position(posicaoCanvas.x, posicaoCanvas.y);
+  videoVitoria.style("object-fit", "fill");  
+  videoVitoria.hide(); 
   img = await loadImage("personagens/flora.png");
   imgPocao = await loadImage("itens/pocao.png");
   imgPorta = await loadImage("itens/porta.png");
@@ -282,7 +289,10 @@ function mudarFase() {
     porta = new Porta(1665, 155, 130, 200, imgPorta);
 
   } else {
-    print("Você completou todas as fases!");
+    jogoConcluido = true;
+    videoVitoria.show();
+    videoVitoria.time(0);
+    videoVitoria.play();
   }
 }
 
@@ -296,8 +306,7 @@ function mudarFase() {
 }*/
 
 function draw() {
-  if (telaInicial) {
-    image(imgCapa, 0, 0, width, height);
+  if (jogoConcluido) {
     return;
   }
   if (executando) {
@@ -315,6 +324,10 @@ function desenharGameOver() {
   textFont(font);
   textAlign(CENTER, CENTER);
   text("Game Over", width / 2, height / 2);
+}
+
+function desenharVitoria() {
+  gifVitoria.show();
 }
 
 function desenharPontuacao() {
@@ -494,6 +507,9 @@ function keyPressed() {
     if (key === " ") {
       telaInicial = false;
     }
+    return;
+  }
+  if (jogoConcluido) {
     return;
   }
   if (key === " ") {
