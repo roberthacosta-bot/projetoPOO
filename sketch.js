@@ -19,16 +19,17 @@ async function setup() {
   imgCapa = await loadImage("assets/BioARA.png");
   videoVitoria = createVideo("assets/vitoria.mp4");
   videoVitoria.size(800, 600);
+  videoVitoria.volume(1);
+  videoVitoria.hide();
   let posicaoCanvas = canvasJogo.position();
   videoVitoria.position(posicaoCanvas.x, posicaoCanvas.y);
   videoVitoria.style("object-fit", "fill");  
-  videoVitoria.hide(); 
   img = await loadImage("personagens/flora.png");
   imgPocao = await loadImage("itens/pocao.png");
   imgPorta = await loadImage("itens/porta.png");
   somPulo = await loadSound("assets/pulo.mp3")
   somGameOver = await loadSound("assets/gameover.mp3")
-
+  
   fase1 = await loadJSON("fases/fase1.json");
   fases[1] = fase1;
   fases[2] = await loadJSON("fases/fase2.json");
@@ -288,13 +289,16 @@ function mudarFase() {
     personagem.noChao = false;
     porta = new Porta(1665, 155, 130, 200, imgPorta);
 
-  } else {
-    jogoConcluido = true;
-    videoVitoria.show();
-    videoVitoria.time(0);
-    videoVitoria.play();
+    } else {
+  jogoConcluido = true;
+  userStartAudio();
+  videoVitoria.show();
+  videoVitoria.volume(1);
+  videoVitoria.time(0);
+  videoVitoria.play();
   }
 }
+
 
 /*function draw() {
   if (executando) {
