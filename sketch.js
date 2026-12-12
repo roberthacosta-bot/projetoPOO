@@ -1,4 +1,4 @@
-let img, imgCapa, jogoConcluido = false, videoVitoria, telaInicial = true, canvasJogo;
+let img, imgCapa, jogoConcluido = false, videoVitoria, telaInicial = true, canvasJogo, imgGameOver;
 let imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
 let x, y, vx, vy, g, largura;
 let personagem, onca, sucuri, tamandua, tatu, escorpiao, taturana, jacare;
@@ -17,6 +17,7 @@ async function setup() {
   font = await loadFont("assets/Silkscreen-Regular.ttf");
 
   imgCapa = await loadImage("assets/BioARA.png");
+  imgGameOver = await loadImage("assets/gameover.png");
   videoVitoria = createVideo("assets/vitoria.mp4");
   videoVitoria.size(800, 600);
   videoVitoria.volume(1);
@@ -322,6 +323,10 @@ function mudarFase() {
 }*/
 
 function draw() {
+  if (telaInicial) {
+    image(imgCapa, 0, 0, width, height);
+    return;
+  }
   if (jogoConcluido) {
     return;
   }
@@ -332,7 +337,7 @@ function draw() {
   }
 }
 
-function desenharGameOver() {
+/*function desenharGameOver() {
   image(imgCenario["fase" + faseAtual],0, 0, width, height);
   imgCenario["fase" + faseAtual].filter(GRAY);
   fill("black");
@@ -340,7 +345,11 @@ function desenharGameOver() {
   textFont(font);
   textAlign(CENTER, CENTER);
   text("Game Over", width / 2, height / 2);
-}
+}*/
+
+function desenharGameOver() {
+  image(imgGameOver, 0, 0, width, height);
+} 
 
 function desenharVitoria() {
   gifVitoria.show();
