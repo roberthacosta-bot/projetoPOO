@@ -68,6 +68,18 @@ async function setup() {
     P19:await loadImage("itens/plataforma19.png"),
     P20:await loadImage("itens/plataforma20.png"),
     P21:await loadImage("itens/plataforma21.png"),
+    P22:await loadImage("itens/plataforma22.png"),
+    P23:await loadImage("itens/plataforma23.png"),
+    P24:await loadImage("itens/plataforma24.png"),
+    P25:await loadImage("itens/plataforma25.png"),
+    P26:await loadImage("itens/plataforma26.png"),
+    P27:await loadImage("itens/plataforma27.png"),
+    P28:await loadImage("itens/plataforma28.png"),
+    P29:await loadImage("itens/plataforma29.png"),
+    P30:await loadImage("itens/plataforma30.png"),
+    P31:await loadImage("itens/plataforma31.png"),
+    P32:await loadImage("itens/plataforma32.png"),
+    P33:await loadImage("itens/plataforma33.png"),
   };
 
   alturaCenario = height;

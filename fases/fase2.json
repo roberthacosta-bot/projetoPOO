@@ -32,7 +32,7 @@
        {
         "x": 1260,
         "y": 340,
-        "largura": 140,
+        "largura": 200,
         "altura": 140,
         "n": 1,
         "tipo": "P15"
@@ -87,10 +87,10 @@
     
     "inimigos": [
         {
-        "x": 1260,
-        "y": 240,
-        "largura": 190,
-        "altura": 90,
+        "x": 1340,
+        "y": 270,
+        "largura": 150,
+        "altura": 70,
         "tipo": "sucuri",
         "distanciaPatrulha": 110,
         "velocidade": 2
