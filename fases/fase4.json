@@ -68,8 +68,8 @@
  
     "itens" : [
         {
-        "x": 725,
-        "y": 112,
+        "x": 730,
+        "y": 112, 
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
@@ -77,15 +77,15 @@
 
         {
         "x": 1025,
-        "y": 284,
+        "y": 215,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
         },
 
         {
-        "x": 200,
-        "y": 460,
+        "x": 188,
+        "y": 385,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
