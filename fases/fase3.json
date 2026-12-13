@@ -1,7 +1,7 @@
 {
     "plataformas": [
    {
-        "x": 0,
+        "x": -4,
         "y": 450,
         "largura": 200,
         "altura": 200,
@@ -19,7 +19,7 @@
     },
 
     {
-        "x": 1250,
+        "x": 1290,
         "y": 390,
         "largura": 160,
         "altura": 140,
@@ -27,17 +27,7 @@
         "tipo": "P24"
     },
 
-     {
-        "x": 1390,
-        "y": 310,
-        "largura": 280,
-        "altura": 100,
-        "diferenca": 65,
-        "n": 1,
-        "tipo": "P10"
-    },
-
-      {
+    {
         "x": 900,
         "y": 110,
         "largura": 110,
@@ -66,7 +56,7 @@
 
     {
         "x": 1645,
-        "y": 380,
+        "y": 345,
         "largura": 200,
         "altura": 200,
         "n": 1,
@@ -85,16 +75,8 @@
         },
 
         {
-        "x": 1025,
-        "y": 284,
-        "largura": 50,
-        "altura": 50,
-        "tipo": "Pocao"
-        },
-
-        {
-        "x": 200,
-        "y": 460,
+        "x": 970,
+        "y": 445,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
@@ -103,22 +85,22 @@
 
     "inimigos" : [
         {
-        "x": 510,
-        "y": 160,
+        "x": 700,
+        "y": 300,
         "largura": 190,
         "altura": 90,
         "tipo": "tamandua",
-        "distanciaPatrulha" : 150,
+        "distanciaPatrulha" : 100,
         "velocidade" : 2
         },
    
         {
-        "x": 510,
-        "y": 160,
+        "x": 1310,
+        "y": 300,
         "largura": 190,
         "altura": 90,
         "tipo": "tatu",
-        "distanciaPatrulha" : 150,
+        "distanciaPatrulha" : 100,
         "velocidade" : 2
         }
      ]

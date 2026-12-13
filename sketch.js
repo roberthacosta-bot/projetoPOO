@@ -81,6 +81,16 @@ async function setup() {
     P31:await loadImage("itens/plataforma31.png"),
     P32:await loadImage("itens/plataforma32.png"),
     P33:await loadImage("itens/plataforma33.png"),
+    P34:await loadImage("itens/plataforma34.png"),
+    P35:await loadImage("itens/plataforma35.png"),
+    P36:await loadImage("itens/plataforma36.png"),
+    P37:await loadImage("itens/plataforma37.png"),
+    P38:await loadImage("itens/plataforma38.png"),
+    P39:await loadImage("itens/plataforma39.png"),
+    P40:await loadImage("itens/plataforma40.png"),
+    P41:await loadImage("itens/plataforma41.png"),
+    P42:await loadImage("itens/plataforma42.png"),
+
   };
 
   alturaCenario = height;
@@ -140,7 +150,7 @@ async function setup() {
       frameHeight: 200,
     },
 
-    onca: { //ok
+    onca: { 
       frames: [
         { x: 11, y: 168 },
         { x: 286, y: 168 },
@@ -153,7 +163,7 @@ async function setup() {
       frameHeight: 143,
     },
 
-    tamandua: { //ok
+    tamandua: {
       frames: [
         { x: 16, y: 275 },
         { x: 404, y: 280 },
@@ -166,7 +176,7 @@ async function setup() {
       frameHeight: 162,
     },
 
-   tatu: { // ok
+   tatu: {
       frames: [
         { x: 13, y: 315 },
         { x: 378, y: 315 },
@@ -179,7 +189,7 @@ async function setup() {
       frameHeight: 112,
     },
 
-    escorpiao: { //ok
+    escorpiao: {
       frames: [
         { x: 20, y: 59 },
         { x: 309, y: 62 },
@@ -192,7 +202,7 @@ async function setup() {
       frameHeight: 200,
     },
 
-    taturana: { //ok
+    taturana: { 
       frames: [
         { x: 17, y: 76 },
         { x: 287, y: 63 },
@@ -205,7 +215,7 @@ async function setup() {
       frameHeight: 134,
     },
 
-    sucuri: { //ok
+    sucuri: {
       frames: [
         { x: 13, y: 209},
         { x: 282, y: 209},
@@ -218,7 +228,7 @@ async function setup() {
       frameHeight: 101,
     },
 
-    jacare: { //ok
+    jacare: { 
       frames: [
         { x: 5, y: 86},
         { x: 271, y: 76 },
@@ -312,16 +322,6 @@ function mudarFase() {
   }
 }
 
-
-/*function draw() {
-  if (executando) {
-    desenharJogo();
-
-  } else {
-    desenharGameOver();
-  }
-}*/
-
 function draw() {
   if (telaInicial) {
     image(imgCapa, 0, 0, width, height);
@@ -336,16 +336,6 @@ function draw() {
     desenharGameOver();
   }
 }
-
-/*function desenharGameOver() {
-  image(imgCenario["fase" + faseAtual],0, 0, width, height);
-  imgCenario["fase" + faseAtual].filter(GRAY);
-  fill("black");
-  textSize(90);
-  textFont(font);
-  textAlign(CENTER, CENTER);
-  text("Game Over", width / 2, height / 2);
-}*/
 
 function desenharGameOver() {
   image(imgGameOver, 0, 0, width, height);
@@ -505,6 +495,7 @@ function desenharJogo() {
   }
   
   porta.desenhar();
+
   personagem.desenhar();
 
   for (let p of estaFase.plataformas) {
@@ -512,20 +503,23 @@ function desenharJogo() {
   }
 
   desenharPontuacao();
-  }
 
-/*function keyPressed() {
+  if (porta && porta.verificarColisao(personagem)) {
+    push();
+    textFont(font);
+    textSize(22);
+    textAlign(CENTER, CENTER);
 
-  if (key === " ") {
-    if (porta.verificarColisao(personagem)) {
-      mudarFase();
-    } else {
-      personagem.pular();
+    fill(0, 0, 0, 180);
+    noStroke();
+    rectMode(CENTER);
+    rect(width / 2, height - 60, 620, 55, 10);
+
+    fill(255);
+    text("Pressione ESPAÇO para passar de fase", width / 2, height - 60);
+    pop();
     }
-  } else if (keyCode === UP_ARROW) {
-    personagem.pular();
   }
-}*/
 
 function keyPressed() {
   if (telaInicial) {
