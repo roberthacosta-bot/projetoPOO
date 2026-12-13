@@ -12,7 +12,7 @@
     {
         "x": 700,
         "y": 450,
-        "largura": 180,
+        "largura": 200,
         "altura": 150,
         "n": 1,
         "tipo": "P26"
@@ -21,7 +21,7 @@
     {
         "x": 1000,
         "y": 260,
-        "largura": 250,
+        "largura": 200,
         "altura": 100,
         "n": 1,
         "tipo": "P24"
@@ -77,7 +77,7 @@
 
         {
         "x": 188,
-        "y": 395,
+        "y": 385,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
@@ -87,9 +87,9 @@
     "inimigos" : [
         {
         "x": 750,
-        "y": 360,
-        "largura": 190,
-        "altura": 90,
+        "y": 380,
+        "largura": 150,
+        "altura": 70,
         "tipo": "escorpiao",
         "distanciaPatrulha" : 100,
         "velocidade" : 2
@@ -97,9 +97,9 @@
 
         {
         "x": 1060,
-        "y": 180,
-        "largura": 190,
-        "altura": 90,
+        "y": 200,
+        "largura": 150,
+        "altura": 70,
         "tipo": "taturana",
         "distanciaPatrulha" : 100,
         "velocidade" : 2

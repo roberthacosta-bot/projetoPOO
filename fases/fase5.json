@@ -14,6 +14,7 @@
         "y": 250,
         "largura":200,
         "altura": 180,
+        "movimento": 110,
         "n": 1,
         "tipo": "P34"
     },
@@ -21,36 +22,28 @@
     {
         "x": 670,
         "y": 450,
-        "largura": 150,
+        "largura": 200,
         "altura": 150,
         "n": 1,
         "tipo": "P29"
     },
 
     {
-        "x": 1060,
-        "y": 260,
+        "x": 1040,
+        "y": 380,
         "largura": 150,
         "altura": 100,
+        "movimento": 120,
         "n": 1,
         "tipo": "P33"
     },
 
-       {
-        "x": 1260,
-        "y": 340,
-        "largura": 140,
-        "altura": 140,
-        "n": 1,
-        "tipo": "P4"
-    },
-
-     {
-        "x": 1390,
-        "y": 270,
+    {
+        "x": 1375,
+        "y": 350,
         "largura": 280,
         "altura": 100,
-        "diferenca": 65,
+        "diferenca": 45,
         "n": 1,
         "tipo": "P32"
     },
@@ -61,16 +54,7 @@
         "largura": 200,
         "altura": 200,
         "n": 1,
-        "tipo": "P1"
-    }, 
-    
-    {
-        "x": 1585,
-        "y": 450,
-        "largura": 255,
-        "altura": 255,
-        "n": 1,
-        "tipo": "P3"
+        "tipo": "P30"
     }
     
     ],
@@ -85,16 +69,16 @@
         },
 
         {
-        "x": 1025,
-        "y": 284,
+        "x": 1110,
+        "y": 335,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
         },
 
         {
-        "x": 200,
-        "y": 400,
+        "x": 180,
+        "y": 385,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
@@ -103,10 +87,10 @@
 
     "inimigos" : [
         {
-        "x": 450,
-        "y": 220,
-        "largura": 190,
-        "altura": 90,
+        "x": 740,
+        "y": 380,
+        "largura": 150,
+        "altura": 70,
         "tipo": "sucuri",
         "distanciaPatrulha" : 150,
         "velocidade" : 2
@@ -118,7 +102,7 @@
         "largura": 190,
         "altura": 90,
         "tipo": "jacare",
-        "distanciaPatrulha" : 100,
+        "distanciaPatrulha" : 90,
         "velocidade" : 2
         }
     ]

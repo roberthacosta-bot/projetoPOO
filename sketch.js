@@ -273,7 +273,7 @@ function montarFase(cenario, jsonFase) {
 
   for (let p of jsonFase.plataformas) {
     objFase1.plataformas.push(
-      new Plataforma(p.x, p.y, p.largura, p.diferenca ? p.diferenca : 0, p.n, imgPlataformas[p.tipo], p.tipo));
+      new Plataforma(p.x, p.y, p.largura, p.diferenca ? p.diferenca : 0, p.movimento ? p.movimento : 0, p.n ? p.n : 0, imgPlataformas[p.tipo], p.tipo));
   }
 
   for (let i of jsonFase.itens) {
@@ -448,6 +448,7 @@ function desenharJogo() {
   }
 
   for (let plataforma of estaFase.plataformas) {
+  plataforma.atualizar();
   if ((faseAtual === 1 && plataforma.tipo === "P5") || (faseAtual === 3 && plataforma.tipo === "P18")) {
   
     let encostou = (
