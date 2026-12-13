@@ -57,13 +57,12 @@ async function setup() {
     P8:await loadImage("itens/plataforma8.png"),
     P9:await loadImage("itens/plataforma9.png"),
     P10:await loadImage("itens/plataforma10.png"),
-    P10:await loadImage("itens/plataforma10.png"),
     P11:await loadImage("itens/plataforma11.png"),
     P12:await loadImage("itens/plataforma12.png"),
     P13:await loadImage("itens/plataforma13.png"),
-    P14:await loadImage("itens/plataforma14.png"),
+    P14:await loadImage("itens/plataforma14.png"), 
     P15:await loadImage("itens/plataforma15.png"),
-    P16:await loadImage("itens/plataforma16.png"), 
+    P16:await loadImage("itens/plataforma16.png"),
     P17:await loadImage("itens/plataforma17.png"),
     P18:await loadImage("itens/plataforma18.png"),
     P19:await loadImage("itens/plataforma19.png"),
@@ -77,20 +76,6 @@ async function setup() {
     P27:await loadImage("itens/plataforma27.png"),
     P28:await loadImage("itens/plataforma28.png"),
     P29:await loadImage("itens/plataforma29.png"),
-    P30:await loadImage("itens/plataforma30.png"),
-    P31:await loadImage("itens/plataforma31.png"),
-    P32:await loadImage("itens/plataforma32.png"),
-    P33:await loadImage("itens/plataforma33.png"),
-    P34:await loadImage("itens/plataforma34.png"),
-    P35:await loadImage("itens/plataforma35.png"),
-    P36:await loadImage("itens/plataforma36.png"),
-    P37:await loadImage("itens/plataforma37.png"),
-    P38:await loadImage("itens/plataforma38.png"),
-    P39:await loadImage("itens/plataforma39.png"),
-    P40:await loadImage("itens/plataforma40.png"),
-    P41:await loadImage("itens/plataforma41.png"),
-    P42:await loadImage("itens/plataforma42.png"),
-
   };
 
   alturaCenario = height;
@@ -457,7 +442,7 @@ function desenharJogo() {
   for (let plataforma of estaFase.plataformas) {
     let colisao = personagem.checarColisao(plataforma);
     if (colisao === 1) {
-    if (faseAtual === 1 && plataforma.tipo === "P6") {      
+    if (faseAtual === 1 && plataforma.tipo === "P5") {      
       executando = false;
         if (!gameOverTocado) {
           somGameOver.play();

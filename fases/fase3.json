@@ -6,7 +6,7 @@
         "largura": 200,
         "altura": 200,
         "n": 1,
-        "tipo": "P30"
+        "tipo": "P21"
     }, 
 
     {
@@ -15,7 +15,7 @@
         "largura": 180,
         "altura": 150,
         "n": 1,
-        "tipo": "P27"
+        "tipo": "P19"
     },
 
     {
@@ -24,7 +24,7 @@
         "largura": 160,
         "altura": 140,
         "n": 1,
-        "tipo": "P24"
+        "tipo": "P16"
     },
 
     {
@@ -33,7 +33,7 @@
         "largura": 110,
         "altura": 100,
         "n": 1,
-        "tipo": "P26"
+        "tipo": "P18"
     },
 
     {
@@ -42,7 +42,7 @@
         "largura": 140,
         "altura": 100,
         "n": 1,
-        "tipo": "P29"
+        "tipo": "P20"
     },
 
     {
@@ -51,7 +51,7 @@
         "largura": 130,
         "altura": 130,
         "n": 1,
-        "tipo": "P25"
+        "tipo": "P17"
     },
 
     {
@@ -60,7 +60,7 @@
         "largura": 200,
         "altura": 200,
         "n": 1,
-        "tipo": "P33"
+        "tipo": "P22"
     } 
     
     ],

@@ -6,7 +6,7 @@
         "largura": 240,
         "altura": 240,
         "n": 1,
-        "tipo": "P39"
+        "tipo": "P27"
     }, 
    
     {
@@ -15,7 +15,7 @@
         "largura": 180,
         "altura": 150,
         "n": 1,
-        "tipo": "P40"
+        "tipo": "P28"
     },
 
     {
@@ -24,7 +24,7 @@
         "largura": 200,
         "altura": 100,
         "n": 1,
-        "tipo": "P36"
+        "tipo": "P24"
     },
 
      {
@@ -43,7 +43,7 @@
         "largura": 130,
         "altura": 130,
         "n": 1,
-        "tipo": "P35"
+        "tipo": "P23"
     },
 
     {

@@ -6,7 +6,7 @@
         "largura": 200,
         "altura": 200,
         "n": 1,
-        "tipo": "P11"
+        "tipo": "P9"
     }, 
     
     {
@@ -33,7 +33,7 @@
         "largura": 150,
         "altura": 150,
         "n": 1,
-        "tipo": "P6"
+        "tipo": "P5"
     },
 
     {
@@ -42,7 +42,7 @@
         "largura": 250,
         "altura": 100,
         "n": 1,
-        "tipo": "P9"
+        "tipo": "P7"
     },
 
        {
@@ -61,7 +61,7 @@
         "altura": 100,
         "diferenca": 65,
         "n": 1,
-        "tipo": "P10"
+        "tipo": "P8"
     },
 
       {
@@ -70,7 +70,7 @@
         "largura": 110,
         "altura": 100,
         "n": 1,
-        "tipo": "P7"
+        "tipo": "P6"
     },
 
     {
