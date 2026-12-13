@@ -2,47 +2,38 @@
     "plataformas": [
    {
         "x": 0,
-        "y": 300,
-        "largura": 200,
-        "altura": 200,
+        "y": 430,
+        "largura": 250,
+        "altura": 250,
         "n": 1,
-        "tipo": "P11"
+        "tipo": "P28"
     }, 
-    
+ 
     {
-        "x": 0,
-        "y": 435,
-        "largura": 255,
-        "altura": 255,
-        "n": 1,
-        "tipo": "P3"
-    },
-
-    {
-        "x": 490,
+        "x": 395,
         "y": 250,
-        "largura":130,
-        "altura": 130,
+        "largura":200,
+        "altura": 180,
         "n": 1,
-        "tipo": "P4"
+        "tipo": "P34"
     },
 
     {
-        "x": 700,
+        "x": 670,
         "y": 450,
         "largura": 150,
         "altura": 150,
         "n": 1,
-        "tipo": "P6"
+        "tipo": "P29"
     },
 
     {
-        "x": 1100,
+        "x": 1060,
         "y": 260,
-        "largura": 200,
+        "largura": 150,
         "altura": 100,
         "n": 1,
-        "tipo": "P9"
+        "tipo": "P33"
     },
 
        {
@@ -59,26 +50,9 @@
         "y": 270,
         "largura": 280,
         "altura": 100,
+        "diferenca": 65,
         "n": 1,
-        "tipo": "P10"
-    },
-
-      {
-        "x": 900,
-        "y": 290,
-        "largura": 110,
-        "altura": 100,
-        "n": 1,
-        "tipo": "P7"
-    },
-
-    {
-        "x": 300,
-        "y": 352,
-        "largura": 130,
-        "altura": 130,
-        "n": 1,
-        "tipo": "P2"
+        "tipo": "P32"
     },
 
     {
@@ -120,7 +94,7 @@
 
         {
         "x": 200,
-        "y": 460,
+        "y": 400,
         "largura": 50,
         "altura": 50,
         "tipo": "Pocao"
@@ -129,8 +103,8 @@
 
     "inimigos" : [
         {
-        "x": 510,
-        "y": 160,
+        "x": 450,
+        "y": 220,
         "largura": 190,
         "altura": 90,
         "tipo": "sucuri",
@@ -139,12 +113,12 @@
         },
 
         {
-        "x": 510,
-        "y": 160,
+        "x": 470,
+        "y": 170,
         "largura": 190,
         "altura": 90,
         "tipo": "jacare",
-        "distanciaPatrulha" : 150,
+        "distanciaPatrulha" : 100,
         "velocidade" : 2
         }
     ]

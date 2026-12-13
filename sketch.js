@@ -3,7 +3,7 @@ let imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
 let x, y, vx, vy, g, largura;
 let personagem, onca, sucuri, tamandua, tatu, escorpiao, taturana, jacare;
 let plataformas = [], imgPlataformas, imgPersonagem;
-let font, somPulo, somGameOver, gameOverTocado = false;
+let font, font2, somPulo, somGameOver, gameOverTocado = false;
 let executando = true, invencivel = false;
 let itens = [], imgPocao;
 let pontos = 0, tempoDano = 0, velocidade = 5, centroTela = 400;
@@ -15,6 +15,7 @@ async function setup() {
   canvasJogo = createCanvas(800, 600);
 
   font = await loadFont("assets/Silkscreen-Regular.ttf");
+  font2 = await loadFont("assets/Rationale-Regular.ttf");
 
   imgCapa = await loadImage("assets/BioARA.png");
   imgGameOver = await loadImage("assets/gameover.png");
@@ -76,6 +77,13 @@ async function setup() {
     P27:await loadImage("itens/plataforma27.png"),
     P28:await loadImage("itens/plataforma28.png"),
     P29:await loadImage("itens/plataforma29.png"),
+    P30:await loadImage("itens/plataforma30.png"),
+    P31:await loadImage("itens/plataforma31.png"),
+    P32:await loadImage("itens/plataforma32.png"),
+    P33:await loadImage("itens/plataforma33.png"),
+    P34:await loadImage("itens/plataforma34.png"),
+    P35:await loadImage("itens/plataforma35.png"),
+    P36:await loadImage("itens/plataforma36.png"),
   };
 
   alturaCenario = height;
@@ -440,17 +448,28 @@ function desenharJogo() {
   }
 
   for (let plataforma of estaFase.plataformas) {
-    let colisao = personagem.checarColisao(plataforma);
-    if (colisao === 1) {
-    if (faseAtual === 1 && plataforma.tipo === "P5") {      
+  if ((faseAtual === 1 && plataforma.tipo === "P5") || (faseAtual === 3 && plataforma.tipo === "P18")) {
+  
+    let encostou = (
+      plataforma.x < personagem.x + personagem.largura &&
+      plataforma.x + plataforma.largura > personagem.x &&
+      plataforma.y < personagem.y + personagem.altura &&
+      plataforma.y + plataforma.altura > personagem.y
+    );
+
+    if (encostou) {
       executando = false;
-        if (!gameOverTocado) {
-          somGameOver.play();
-          gameOverTocado = true;
+      if (!gameOverTocado) {
+        somGameOver.play();
+        gameOverTocado = true;
       }
-    } else {
-      personagem.pisarNoChao(plataforma);
+      break;
     }
+  }
+
+  let colisao = personagem.checarColisao(plataforma);
+  if (colisao === 1) {
+    personagem.pisarNoChao(plataforma);
   } else if (colisao === 2) {
     personagem.baterCabeca(plataforma);
   }
@@ -491,7 +510,7 @@ function desenharJogo() {
 
   if (porta && porta.verificarColisao(personagem)) {
     push();
-    textFont(font);
+    textFont(font2);
     textSize(22);
     textAlign(CENTER, CENTER);
 
