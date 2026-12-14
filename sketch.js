@@ -1,5 +1,6 @@
 // Variáveis globais
 let img, imgCapa, videoCapa;
+let somTrilha;
 let jogoConcluido = false, videoVitoria, telaInicial = true, canvasJogo, imgGameOver;
 let imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
 let x, y, vx, vy, g, largura;
@@ -18,13 +19,12 @@ async function setup() { // Carrega imagens, sons, fonte, JSON
 
   font = await loadFont("assets/Silkscreen-Regular.ttf");
   font2 = await loadFont("assets/Rationale-Regular.ttf");
-
   //imgCapa = await loadImage("assets/BioARA.png");
   videoCapa = createVideo("assets/videoCapa.mp4");
   videoCapa.size(800, 600);
   videoCapa.volume(0);
   videoCapa.hide();
-  videoCapa.loop();
+  //videoCapa.loop();
   imgGameOver = await loadImage("assets/gameover.png");
   videoVitoria = createVideo("assets/vitoria.mp4"); // Cria um vídeo
   videoVitoria.size(800, 600);
@@ -36,9 +36,10 @@ async function setup() { // Carrega imagens, sons, fonte, JSON
   img = await loadImage("personagens/flora.png");
   imgPocao = await loadImage("itens/pocao.png");
   imgPorta = await loadImage("itens/porta.png");
-  somPulo = await loadSound("assets/pulo.mp3")
-  somGameOver = await loadSound("assets/gameover.mp3")
-  
+  somPulo = await loadSound("assets/pulo.mp3");
+  somGameOver = await loadSound("assets/gameover.mp3");
+somTrilha = await loadSound("assets/somTrilha.mp3");
+somTrilha.setVolume(0.3);
   // Carrega os JSON de cada fase
   fase1 = await loadJSON("fases/fase1.json");
   fases[1] = fase1;
@@ -313,14 +314,28 @@ function mudarFase() {
     personagem.noChao = false;
     porta = new Porta(1665, 155, 130, 200, imgPorta); // Posiciona a porta
 
-    } else {
+    /*} else {
   jogoConcluido = true; // Apresenta o vídeo da vitória, quando a condição faseAtual < 5 é falsa
   userStartAudio();
   videoVitoria.show();
   videoVitoria.volume(1);
   videoVitoria.time(0);
   videoVitoria.play();
+  }*/
+
+  } else {
+  // Para a música de fundo
+  if (somTrilha && somTrilha.isPlaying()) {
+    somTrilha.stop();
   }
+  jogoConcluido = true;
+  // Inicia o vídeo de vitória
+  userStartAudio();
+  videoVitoria.show();
+  videoVitoria.volume(1);
+  videoVitoria.time(0);
+  videoVitoria.play();
+}
 }
 
 
@@ -573,12 +588,15 @@ function desenharJogo() {
 
 // Controles de tecla
 function keyPressed() {
-  if (telaInicial) {
-    if (key === " ") { // Espaço para iniciar o jogo
-      telaInicial = false;
-    }
-    return;
+ if (telaInicial) {
+  if (key === " ") {
+    videoCapa.loop();
+    userStartAudio();
+    somTrilha.loop();
+    telaInicial = false;
   }
+  return;
+}
   if (jogoConcluido) {
     return;
   }
