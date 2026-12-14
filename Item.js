@@ -1,27 +1,23 @@
-class Item {
+class Item { //Cria os itens
   constructor(x, y, largura, altura, img) {
     this.x = x;
     this.y = y;
     this.largura = largura;
     this.altura = altura;
     this.img = img;
-
-    // Redimensiona usando a largura como base,
-    // mantendo as proporcoes
-    this.img.resize(this.largura, 0);
-    // Reajusta a altura para ficar proporcional
-    this.altura = img.height;
+    this.img.resize(this.largura, 0);// Redimensiona usando a largura como base,mantendo as proporcoes
+    this.altura = img.height; // Reajusta a altura para ficar proporcional
   }
 
-  desenhar() {
+  desenhar() { //desenha os itens no jogo
     image(this.img, this.x, this.y);
   }
 
-  moverDireita() {
+  moverDireita() { // Move o item 5 pixels para a direita.
     this.x += 5;
   }
 
-  moverEsquerda() {
+  moverEsquerda() { //Move 5 pixels para a esquerda
     this.x -= 5;
   }
 }
