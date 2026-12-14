@@ -4,7 +4,7 @@ let imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
 let x, y, vx, vy, g, largura;
 let personagem, onca, sucuri, tamandua, tatu, escorpiao, taturana, jacare;
 let plataformas = [], imgPlataformas, imgPersonagem;
-let font, font2, somPulo, somGameOver, gameOverTocado = false;
+let font, font2, somPulo, somGameOver, gameOverTocado = false, somDano;
 let executando = true, invencivel = false;
 let itens = [], imgPocao;
 let pontos = 0, tempoDano = 0, velocidade = 5, centroTela = 400;
@@ -32,6 +32,7 @@ async function setup() { // Carrega imagens, sons, fonte, JSON
   imgPorta = await loadImage("itens/porta.png");
   somPulo = await loadSound("assets/pulo.mp3")
   somGameOver = await loadSound("assets/gameover.mp3")
+  somDano = await loadSound("assets/dano.mp3");
   
   // Carrega os JSON de cada fase
   fase1 = await loadJSON("fases/fase1.json");
@@ -498,19 +499,26 @@ function desenharJogo() {
     inimigo.atualizar();
     inimigo.desenhar();
 
-    if (inimigo.checarColisao(personagem) && !invencivel) {
-      if (pontos > 0) {
-        pontos--; // Diminui a pontuação do personagem quando ele encosta no inimigo
-        invencivel = true;
-        tempoDano = millis();
-      } else {
-        executando = false; // Toca o Game Over quando pontos = 0
-        if (!gameOverTocado) {
-          somGameOver.play();
-          gameOverTocado = true;
-        }
-      }
+     if (inimigo.checarColisao(personagem) && !invencivel) {
+  // Ativa a invencibilidade e registra o tempo do dano.
+  invencivel = true;
+  tempoDano = millis();
+  // Reproduz o som do dano.
+  if (somDano && somDano.isLoaded()) {
+    somDano.play();
+  }
+  if (pontos > 0) {
+    pontos--;
+    // Diminui a pontuação quando sofre dano.
+  } else {
+    executando = false;
+    // Finaliza o jogo quando não existem mais pontos.
+    if (!gameOverTocado) {
+      somGameOver.play();
+      gameOverTocado = true;
     }
+  }
+}
   }
 
   if (invencivel && millis() - tempoDano > 2500) {
