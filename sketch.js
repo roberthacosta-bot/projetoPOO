@@ -86,6 +86,8 @@ async function setup() { // Carrega imagens, sons, fonte, JSON
     P32:await loadImage("itens/plataforma32.png"),
     P33:await loadImage("itens/plataforma33.png"),
     P34:await loadImage("itens/plataforma34.png"),
+    P35:await loadImage("itens/plataforma35.png"),
+
   };
 
   // Ajusta o tamanho do cenário, evitando distorcer a imagem original
@@ -463,7 +465,7 @@ function desenharJogo() {
   // Atualiza as plataformas
   for (let plataforma of estaFase.plataformas) {
   plataforma.atualizar();
-  if ((faseAtual === 1 && plataforma.tipo === "P5") || (faseAtual === 3 && plataforma.tipo === "P18")) { // Platafromas que eliminam o personagem
+  if ((faseAtual === 1 && plataforma.tipo === "P5") || (faseAtual === 3 && plataforma.tipo === "P35")) { // Platafromas que eliminam o personagem
   
     let encostou = ( // Serve para verificar o lado que o persogame encostou na platafroma
       plataforma.x < personagem.x + personagem.largura &&
