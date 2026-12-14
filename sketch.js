@@ -1,5 +1,6 @@
 // Variáveis globais
-let img, imgCapa, jogoConcluido = false, videoVitoria, telaInicial = true, canvasJogo, imgGameOver;
+let img, imgCapa, videoCapa;
+let jogoConcluido = false, videoVitoria, telaInicial = true, canvasJogo, imgGameOver;
 let imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
 let x, y, vx, vy, g, largura;
 let personagem, onca, sucuri, tamandua, tatu, escorpiao, taturana, jacare;
@@ -18,7 +19,12 @@ async function setup() { // Carrega imagens, sons, fonte, JSON
   font = await loadFont("assets/Silkscreen-Regular.ttf");
   font2 = await loadFont("assets/Rationale-Regular.ttf");
 
-  imgCapa = await loadImage("assets/BioARA.png");
+  //imgCapa = await loadImage("assets/BioARA.png");
+  videoCapa = createVideo("assets/videoCapa.mp4");
+  videoCapa.size(800, 600);
+  videoCapa.volume(0);
+  videoCapa.hide();
+  videoCapa.loop();
   imgGameOver = await loadImage("assets/gameover.png");
   videoVitoria = createVideo("assets/vitoria.mp4"); // Cria um vídeo
   videoVitoria.size(800, 600);
@@ -318,7 +324,7 @@ function mudarFase() {
 }
 
 
-function draw() {
+/*function draw() {
   if (telaInicial) { // Desenha a imagem da capa
     image(imgCapa, 0, 0, width, height);
     return;
@@ -329,6 +335,22 @@ function draw() {
   if (executando) { // Roda a partida
     desenharJogo();
   } else { // Desenha a tela de fim de jogo
+    desenharGameOver();
+  }
+}*/
+
+function draw() {
+  if (telaInicial) {
+    // Desenha o vídeo animado na capa
+    image(videoCapa, 0, 0, width, height);
+    return;
+  }
+  if (jogoConcluido) {
+    return;
+  }
+  if (executando) {
+    desenharJogo();
+  } else {
     desenharGameOver();
   }
 }
@@ -513,7 +535,7 @@ function desenharJogo() {
     }
   }
 
-  if (invencivel && millis() - tempoDano > 2500) {
+  if (invencivel && millis() - tempoDano > 2000) {
     invencivel = false;
   }
   
