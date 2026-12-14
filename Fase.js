@@ -1,4 +1,4 @@
-class Fase {
+class Fase { //inicializa a mudança das fases já com os elementos da fase anterior
     constructor(cenario) {
         this.plataformas = [];
         this.itens = [];
