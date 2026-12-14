@@ -1,3 +1,4 @@
+// Variáveis globais
 let img, imgCapa, jogoConcluido = false, videoVitoria, telaInicial = true, canvasJogo, imgGameOver;
 let imgCenario, cenarioX = 0, alturaCenario, larguraCenario = 2146;
 let x, y, vx, vy, g, largura;
@@ -11,7 +12,7 @@ let animacoes, mapeamento;
 let imgPorta, porta, portaX, portaY;
 let fases = {}, faseAtual = 1, fase1, faseR, estaFase;
 
-async function setup() {
+async function setup() { // Carrega imagens, sons, fonte, JSON
   canvasJogo = createCanvas(800, 600);
 
   font = await loadFont("assets/Silkscreen-Regular.ttf");
@@ -19,11 +20,11 @@ async function setup() {
 
   imgCapa = await loadImage("assets/BioARA.png");
   imgGameOver = await loadImage("assets/gameover.png");
-  videoVitoria = createVideo("assets/vitoria.mp4");
+  videoVitoria = createVideo("assets/vitoria.mp4"); // Cria um vídeo
   videoVitoria.size(800, 600);
   videoVitoria.volume(1);
-  videoVitoria.hide();
-  let posicaoCanvas = canvasJogo.position();
+  videoVitoria.hide(); // Esconde o vídeo
+  let posicaoCanvas = canvasJogo.position(); // Posiciona o vídeo em cima do jogo
   videoVitoria.position(posicaoCanvas.x, posicaoCanvas.y);
   videoVitoria.style("object-fit", "fill");  
   img = await loadImage("personagens/flora.png");
@@ -32,6 +33,7 @@ async function setup() {
   somPulo = await loadSound("assets/pulo.mp3")
   somGameOver = await loadSound("assets/gameover.mp3")
   
+  // Carrega os JSON de cada fase
   fase1 = await loadJSON("fases/fase1.json");
   fases[1] = fase1;
   fases[2] = await loadJSON("fases/fase2.json");
@@ -39,6 +41,7 @@ async function setup() {
   fases[4] = await loadJSON("fases/fase4.json");
   fases[5] = await loadJSON("fases/fase5.json");
 
+  // Carrega os cenários de cada fase
   imgCenario = {
     fase1: await loadImage("fases/fase1.png"),
     fase2: await loadImage("fases/fase2.png"),
@@ -47,6 +50,7 @@ async function setup() {
     fase5: await loadImage("fases/fase5.png"),
   };
 
+  // Carrega as plataformas de cada fase
   imgPlataformas = {
     P1:await loadImage("itens/plataforma1.png"),
     P2:await loadImage("itens/plataforma2.png"),
@@ -83,20 +87,14 @@ async function setup() {
     P33:await loadImage("itens/plataforma33.png"),
   };
 
+  // Ajusta o tamanho do cenário, evitando distorcer a imagem original
   alturaCenario = height;
 
   larguraCenario =
     imgCenario.fase1.width *
     (alturaCenario / imgCenario.fase1.height);
 
-  x = 620;
-  y = height - 40 - (68 * 2);
-
-  vx = 0;
-  vy = 0;
-  g = 0.8;
-  largura = 100;
-
+  // Mapeamento dos frames de cada personagem e inimigos
   mapeamento = {
     idle: {
       frames: [
@@ -232,6 +230,7 @@ async function setup() {
     },
   };
 
+  // Carregamento das imagens dos personagens e inimigos
   imgPersonagem = {
     run: await loadImage("personagens/run.png"),
     jump: await loadImage("personagens/jump.png"),
@@ -245,6 +244,7 @@ async function setup() {
     jacare: await loadImage("personagens/jacare.png"),
   };
 
+  // Instanciação dos inimigos, personagem e porta
   animacoes = {
     run: new Animacao(mapeamento.run, imgPersonagem.run),
     jump: new Animacao(mapeamento.jump, imgPersonagem.jump),
@@ -265,6 +265,7 @@ async function setup() {
   estaFase = montarFase(imgCenario.fase1, fase1);
 }
 
+// Função utilizada para montar todas as fases do jogo
 function montarFase(cenario, jsonFase) {
   let objFase1 = new Fase(cenario);
 
@@ -287,23 +288,24 @@ function montarFase(cenario, jsonFase) {
   return objFase1;
 }
 
+// Realiza a mudança das fases
 function mudarFase() {
   if (faseAtual < 5) {
     faseAtual++;
     cenarioX = 0;
 
-    let cenario = imgCenario["fase" + faseAtual];
+    let cenario = imgCenario["fase" + faseAtual]; // cenario = fase1, fase2
     larguraCenario = cenario.width * (height / cenario.height);
-    estaFase = montarFase(cenario, fases[faseAtual]);
-    personagem.x = 50;
+    estaFase = montarFase(cenario, fases[faseAtual]); // Pega o cenário e o JSON da fase corresnpondente, ex: fase2, fases[2]
+    personagem.x = 50; // Posiciona o personagem
     personagem.y = height - 40 - (68 * 2);
     personagem.vx = 0;
     personagem.vy = 0;
     personagem.noChao = false;
-    porta = new Porta(1665, 155, 130, 200, imgPorta);
+    porta = new Porta(1665, 155, 130, 200, imgPorta); // Posiciona a porta
 
     } else {
-  jogoConcluido = true;
+  jogoConcluido = true; // Apresenta o vídeo da vitória, quando a condição faseAtual < 5 é falsa
   userStartAudio();
   videoVitoria.show();
   videoVitoria.volume(1);
@@ -312,29 +314,33 @@ function mudarFase() {
   }
 }
 
+
 function draw() {
-  if (telaInicial) {
+  if (telaInicial) { // Desenha a imagem da capa
     image(imgCapa, 0, 0, width, height);
     return;
   }
-  if (jogoConcluido) {
+  if (jogoConcluido) { // Desenha o vídeo da vi´toria
     return;
   }
-  if (executando) {
+  if (executando) { // Roda a partida
     desenharJogo();
-  } else {
+  } else { // Desenha a tela de fim de jogo
     desenharGameOver();
   }
 }
 
+// Função para desenhar o game Over
 function desenharGameOver() {
   image(imgGameOver, 0, 0, width, height);
 } 
 
+// Função para desenhar o vídeo da vitória
 function desenharVitoria() {
   gifVitoria.show();
 }
 
+// Função para desenhar a pontuação do personagem (vidas)
 function desenharPontuacao() {
   fill("#ffffff83");
   noStroke();
@@ -347,6 +353,7 @@ function desenharPontuacao() {
   text("x " + pontos, 95, 80);
 }
 
+// Função para desenhar o jogo
 function desenharJogo() {
   background(220);
 
@@ -354,21 +361,24 @@ function desenharJogo() {
     personagem.olharParaEsquerda();
     personagem.correr();
 
-    if (personagem.x > 0 && personagem.x <= centroTela) {
+    if (personagem.x > 0 && personagem.x <= centroTela) { // Apenas o personagem anda para a esquerda
       personagem.x -= velocidade;
-    } else if (cenarioX < 0 && personagem.x <= centroTela) {
+    } else if (cenarioX < 0 && personagem.x <= centroTela) { // O cenário passa a andar para a esquerda quando o personagem atinge o centro do canvas
       cenarioX += velocidade;
 
       if (cenarioX > 0) cenarioX = 0;
 
+      // As plataformas se movimentam para a direita
       for (let p of estaFase.plataformas) {
         p.moverDireita();
       }
 
+      // Os itens se movimentam para a direita
       for (let item of estaFase.itens) {
         item.moverDireita();
       }
 
+      // Os inimigos se movimentam para a direita
       for (let inimigo of estaFase.inimigos) {
         inimigo.moverDireita();
       }
@@ -381,23 +391,26 @@ function desenharJogo() {
     personagem.olharParaDireita();
     personagem.correr();
 
-    if (personagem.x < centroTela && cenarioX === 0) {
+    if (personagem.x < centroTela && cenarioX === 0) { // Apenas o personagem anda para a direita
       personagem.x += velocidade;
-    } else if (cenarioX > width - larguraCenario) {
+    } else if (cenarioX > width - larguraCenario) { // O cenário passa a andar para a direita
       cenarioX -= velocidade;
 
       if (cenarioX < width - larguraCenario) {
         cenarioX = width - larguraCenario;
       }
 
+      // As plataformas se movimentam para a esquerda
       for (let p of estaFase.plataformas) {
         p.moverEsquerda();
       }
 
+      // Os itens se movimentam para a esquerda
       for (let item of estaFase.itens) {
         item.moverEsquerda();
       }
 
+      // Os inimigos se movimentam para a esquerda
       for (let inimigo of estaFase.inimigos) {
         inimigo.moverEsquerda();
       }
@@ -423,15 +436,16 @@ function desenharJogo() {
 
   personagem.aplicarGravidade();
 
-  if (personagem.y > height) {
+  if (personagem.y > height) { // Se o personagem ultrapassar o tamanho do canvas, ele cai no abismo
     executando = false;
 
-  if(!gameOverTocado){
+  if(!gameOverTocado){ // Toca o som de Game Over
     somGameOver.play();
     gameOverTocado = true;
   }
 }
 
+  // Realiza a coleta e a contagem das poções
   for (let i = 0; i < estaFase.itens.length; i++) {
     if (personagem.checarColisao(estaFase.itens[i])) {
       estaFase.itens.splice(i, 1);
@@ -440,22 +454,24 @@ function desenharJogo() {
     }
   }
 
+  // Desenha os itens
   for (let item of estaFase.itens) {
     item.desenhar();
   }
 
+  // Atualiza as plataformas
   for (let plataforma of estaFase.plataformas) {
   plataforma.atualizar();
-  if ((faseAtual === 1 && plataforma.tipo === "P5") || (faseAtual === 3 && plataforma.tipo === "P18")) {
+  if ((faseAtual === 1 && plataforma.tipo === "P5") || (faseAtual === 3 && plataforma.tipo === "P18")) { // Platafromas que eliminam o personagem
   
-    let encostou = (
+    let encostou = ( // Serve para verificar o lado que o persogame encostou na platafroma
       plataforma.x < personagem.x + personagem.largura &&
       plataforma.x + plataforma.largura > personagem.x &&
       plataforma.y < personagem.y + personagem.altura &&
       plataforma.y + plataforma.altura > personagem.y
     );
 
-    if (encostou) {
+    if (encostou) { // Verifica se o personagem encostou na plataforma que o elimina
       executando = false;
       if (!gameOverTocado) {
         somGameOver.play();
@@ -465,6 +481,7 @@ function desenharJogo() {
     }
   }
 
+  // Checa as colisões do personagem com as plataformas
   let colisao = personagem.checarColisao(plataforma);
   if (colisao === 1) {
     personagem.pisarNoChao(plataforma);
@@ -473,17 +490,18 @@ function desenharJogo() {
   }
 }
 
+  // Atualiza e desenha os inimigos
   for (let inimigo of estaFase.inimigos) {
     inimigo.atualizar();
     inimigo.desenhar();
 
     if (inimigo.checarColisao(personagem) && !invencivel) {
       if (pontos > 0) {
-        pontos--;
+        pontos--; // Diminui a pontuação do personagem quando ele encosta no inimigo
         invencivel = true;
         tempoDano = millis();
       } else {
-        executando = false;
+        executando = false; // Toca o Game Over quando pontos = 0
         if (!gameOverTocado) {
           somGameOver.play();
           gameOverTocado = true;
@@ -496,16 +514,21 @@ function desenharJogo() {
     invencivel = false;
   }
   
+  // Desenha a porta
   porta.desenhar();
 
+  // Desenha o personagem
   personagem.desenhar();
 
+  // Desenha os personagens
   for (let p of estaFase.plataformas) {
     p.desenhar();
   }
 
+  // Dsenha a pontuação
   desenharPontuacao();
 
+  // Verifica se o personagem está colidindo com a porta
   if (porta && porta.verificarColisao(personagem)) {
     push();
     textFont(font2);
@@ -515,17 +538,18 @@ function desenharJogo() {
     fill(0, 0, 0, 180);
     noStroke();
     rectMode(CENTER);
-    rect(width / 2, height - 60, 620, 55, 10);
+    rect(width / 2, height - 60, 620, 55, 10); // Desenha um retângulo
 
-    fill(255);
+    fill(255); // Apresenta o texto
     text("Pressione ESPAÇO para passar de fase", width / 2, height - 60);
     pop();
     }
   }
 
+// Controles de tecla
 function keyPressed() {
   if (telaInicial) {
-    if (key === " ") {
+    if (key === " ") { // Espaço para iniciar o jogo
       telaInicial = false;
     }
     return;
@@ -533,13 +557,13 @@ function keyPressed() {
   if (jogoConcluido) {
     return;
   }
-  if (key === " ") {
+  if (key === " ") { // Espaço para mudar a fase
     if (porta.verificarColisao(personagem)) {
       mudarFase();
     } else {
-      personagem.pular();
+      personagem.pular(); // Espaço para o personagem pular
     }
-  } else if (keyCode === UP_ARROW) {
+  } else if (keyCode === UP_ARROW) { // seta para cima faz pular
     personagem.pular();
   }
 }
