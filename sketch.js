@@ -85,6 +85,7 @@ async function setup() { // Carrega imagens, sons, fonte, JSON
     P31:await loadImage("itens/plataforma31.png"),
     P32:await loadImage("itens/plataforma32.png"),
     P33:await loadImage("itens/plataforma33.png"),
+    P34:await loadImage("itens/plataforma34.png"),
   };
 
   // Ajusta o tamanho do cenário, evitando distorcer a imagem original
