@@ -33,32 +33,12 @@ class Animacao {
     yDesenho += 5;
 
     if (olhandoDireita) {
-      image(
-        this.sprites,
-        xDesenho,
-        yDesenho,
-        larguraDesenho,
-        alturaDesenho,
-        quadro.x,
-        quadro.y,
-        this.mapeamento.frameWidth,
-        this.mapeamento.frameHeight
-      );
+      image(this.sprites, xDesenho, yDesenho, larguraDesenho, alturaDesenho, quadro.x, quadro.y, this.mapeamento.frameWidth, this.mapeamento.frameHeight);
     } else {
       push();
       translate(xDesenho + larguraDesenho, yDesenho);
       scale(-1, 1);
-      image(
-        this.sprites,
-        0,
-        0,
-        larguraDesenho,
-        alturaDesenho,
-        quadro.x,
-        quadro.y,
-        this.mapeamento.frameWidth,
-        this.mapeamento.frameHeight
-      );
+      image(this.sprites, 0, 0, larguraDesenho, alturaDesenho, quadro.x, quadro.y, this.mapeamento.frameWidth, this.mapeamento.frameHeight);
       pop();
     }
   }

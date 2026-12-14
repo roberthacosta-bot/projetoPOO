@@ -16,7 +16,7 @@
         "altura": 180,
         "movimento": 110,
         "n": 1,
-        "tipo": "P34"
+        "tipo": "P33"
     },
 
     {
@@ -35,7 +35,7 @@
         "altura": 100,
         "movimento": 120,
         "n": 1,
-        "tipo": "P33"
+        "tipo": "P32"
     },
 
     {
@@ -45,7 +45,7 @@
         "altura": 100,
         "diferenca": 45,
         "n": 1,
-        "tipo": "P32"
+        "tipo": "P31"
     },
 
     {

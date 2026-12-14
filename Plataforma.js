@@ -13,7 +13,6 @@ class Plataforma {
     this.tipo = tipo;
     this.img.resize(largura, 0);
     this.altura = this.img.height;
-    this.cor = "#FFFFFF";
   }
 
   atualizar() {
@@ -34,10 +33,6 @@ class Plataforma {
   moverEsquerda() {
     this.x -= 5;
     this.xInicial -= 5;
-  }
-
-  setCor(novaCor) {
-    this.cor = novaCor;
   }
 
   desenhar() {

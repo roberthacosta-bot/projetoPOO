@@ -9,13 +9,7 @@ class Porta {
   }
 
   desenhar() {
-    image(
-      this.imagem,
-      this.x + cenarioX,
-      this.y,
-      this.largura,
-      this.altura
-    );
+    image(this.imagem, this.x + cenarioX, this.y, this.largura, this.altura);
   }
 
   verificarColisao(personagem) {
